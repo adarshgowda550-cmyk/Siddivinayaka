@@ -128,6 +128,7 @@
           <a href="#committee" class="hover:text-gold-light transition">Committee</a>
           <a href="#gallery" class="hover:text-gold-light transition">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
           <a href="#events" class="hover:text-gold-light transition">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
+          <a href="#prayers" class="hover:text-gold-light transition">Prayers / ಸ್ತೋತ್ರಗಳು</a>
           <a href="#calendar" class="hover:text-gold-light transition">Calendar / ಕ್ಯಾಲೆಂಡರ್</a>
           <a href="#panchanga" class="hover:text-gold-light transition">Panchanga / ಪಂಚಾಂಗ</a>
           <a href="#membership" class="hover:text-gold-light transition">Join Us / ಸದಸ್ಯತ್ವ</a>
@@ -153,6 +154,7 @@
       <a href="#committee" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Committee / ಸಮಿತಿ</a>
       <a href="#gallery" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
       <a href="#events" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
+      <a href="#prayers" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Prayers / ಸ್ತೋತ್ರಗಳು</a>
       <a href="#calendar" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Calendar / ಕ್ಯಾಲೆಂಡರ್</a>
       <a href="#panchanga" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Panchanga / ಪಂಚಾಂಗ</a>
       <a href="#membership" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Join Us / ಸದಸ್ಯತ್ವ</a>
@@ -866,6 +868,200 @@
           ನಿಮ್ಮ ಭಕ್ತಿಯ ಕಾಣಿಕೆ ಮತ್ತು ಸೇವೆಗಳನ್ನು PhonePe, Google Pay, Paytm, BHIM, WhatsApp Pay ಅಥವಾ Amazon Pay ಮೂಲಕ ಸಲ್ಲಿಸಬಹುದು.
         </p>
       </div>
+    </div>
+  </section>
+
+  <!-- Aarti, Slokas & Bhajans (#prayers) - Kannada with Audio & Font-Size Toggle -->
+  <section id="prayers" class="py-16 px-4 bg-white border-t border-gold/30">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-serif font-bold text-maroon">Aarti, Slokas &amp; Bhajans</h2>
+        <p class="text-saffron-dark font-kannada font-semibold text-xl mt-1">ಆರತಿ, ಶ್ಲೋಕಗಳು ಮತ್ತು ಭಜನೆಗಳು</p>
+        <p class="text-xs text-gray-600 mt-2">Tap to read in Kannada during poojas &bull; Use <strong>A- / A+</strong> for larger text &bull; Tap <strong>▶ Play</strong> for audio</p>
+        <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+      </div>
+
+      <!-- Font Size & Audio Controls Bar -->
+      <div class="bg-ivory rounded-2xl border border-gold/60 p-4 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="selectPrayerTab('all')" data-ptab="all" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-bold bg-maroon text-gold-light border border-gold transition">
+            All / ಎಲ್ಲವೂ
+          </button>
+          <button type="button" onclick="selectPrayerTab('aarti')" data-ptab="aarti" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಆರತಿ (Aarti)
+          </button>
+          <button type="button" onclick="selectPrayerTab('stotram')" data-ptab="stotram" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಸ್ತೋತ್ರ (Stotram)
+          </button>
+          <button type="button" onclick="selectPrayerTab('sloka')" data-ptab="sloka" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಶ್ಲೋಕ &amp; ಭಜನೆ
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-maroon font-kannada">ಅಕ್ಷರ ಗಾತ್ರ:</span>
+          <button type="button" onclick="changePrayerFontSize(-2)" class="w-9 h-9 rounded-lg bg-white border border-gold text-maroon font-bold hover:bg-gold/20 transition text-sm" title="Decrease font size">
+            A-
+          </button>
+          <button type="button" onclick="resetPrayerFontSize()" class="px-2.5 h-9 rounded-lg bg-white border border-gold text-maroon font-semibold hover:bg-gold/20 transition text-xs" title="Reset font size">
+            Reset
+          </button>
+          <button type="button" onclick="changePrayerFontSize(2)" class="w-9 h-9 rounded-lg bg-white border border-gold text-maroon font-bold hover:bg-gold/20 transition text-base" title="Increase font size">
+            A+
+          </button>
+        </div>
+      </div>
+
+      <!-- Prayer Cards -->
+      <div id="prayersContainer" class="space-y-6">
+
+        <!-- 1. Vakratunda Mahakaya -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="sloka">
+          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ವಕ್ರತುಂಡ ಮಹಾಕಾಯ ಶ್ಲೋಕ</h3>
+              <p class="text-[11px] text-ivory/80">Vakratunda Mahakaya &bull; ಶುಭಾರಂಭದ ಪ್ರಾರ್ಥನೆ</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="playPrayerAudio('vakratunda', 'aarti-vakratunda.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
+                <span id="btnIcon-vakratunda">▶</span> Listen / ಕೇಳಿ
+              </button>
+            </div>
+          </div>
+          <div class="p-5 sm:p-6">
+            <audio id="audio-vakratunda" class="hidden w-full mb-4" controls preload="none">
+              <source src="aarti-vakratunda.mp3" type="audio/mpeg" />
+            </audio>
+            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
+ವಕ್ರತುಂಡ ಮಹಾಕಾಯ ಸೂರ್ಯಕೋಟಿ ಸಮಪ್ರಭ |
+ನಿರ್ವಿಘ್ನಂ ಕುರು ಮೇ ದೇವ ಸರ್ವಕಾರ್ಯೇಷು ಸರ್ವದಾ ||
+
+ಗಜಾನನಂ ಭೂತಗಣಾದಿ ಸೇವಿತಂ
+ಕಪಿತ್ಥ ಜಂಬೂಫಲ ಸಾರಭಕ್ಷಿತಂ |
+ಉಮಾಸುತಂ ಶೋಕ ವಿನಾಶಕಾರಣಂ
+ನಮಾಮಿ ವಿಘ್ನೇಶ್ವರ ಪಾದ ಪಂಕಜಂ ||
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Sankata Nashana Ganesha Stotram -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="stotram">
+          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ಸಂಕಟನಾಶನ ಗಣೇಶ ಸ್ತೋತ್ರಂ</h3>
+              <p class="text-[11px] text-ivory/80">Sankata Nashana Ganesha Stotram &bull; ನಾರದ ಪುರಾಣ</p>
+            </div>
+            <button type="button" onclick="playPrayerAudio('sankata', 'aarti-sankatanashana.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
+              <span id="btnIcon-sankata">▶</span> Listen / ಕೇಳಿ
+            </button>
+          </div>
+          <div class="p-5 sm:p-6">
+            <audio id="audio-sankata" class="hidden w-full mb-4" controls preload="none">
+              <source src="aarti-sankatanashana.mp3" type="audio/mpeg" />
+            </audio>
+            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
+ಪ್ರಣಮ್ಯ ಶಿರಸಾ ದೇವಂ ಗೌರೀಪುತ್ರಂ ವಿನಾಯಕಮ್ |
+ಭಕ್ತಾವಾಸಂ ಸ್ಮರೇನ್ನಿತ್ಯಂ ಆಯುಃಕಾಮಾರ್ಥಸಿದ್ಧಯೇ || 1 ||
+
+ಪ್ರಥಮಂ ವಕ್ರತುಂಡಂ ಚ ಏಕದಂತಂ ದ್ವಿತೀಯಕಮ್ |
+ತೃತೀಯಂ ಕೃಷ್ಣಪಿಂಗಾಕ್ಷಂ ಗಜವಕ್ತ್ರಂ ಚತುರ್ಥಕಮ್ || 2 ||
+
+ಲಂಬೋದರಂ ಪಂಚಮಂ ಚ ಷಷ್ಠಂ ವಿಕಟಮೇವ ಚ |
+ಸಪ್ತಮಂ ವಿಘ್ನರಾಜಂ ಚ ಧೂಮ್ರವರ್ಣಂ ತಥಾಷ್ಟಮಮ್ || 3 ||
+
+ನವಮಂ ಫಾಲಚಂದ್ರಂ ಚ ದಶಮಂ ತು ವಿನಾಯಕಮ್ |
+ಏಕಾದಶಂ ಗಣಪತಿಂ ದ್ವಾದಶಂ ತು ಗಜಾನನಮ್ || 4 ||
+
+ದ್ವಾದಶೈತಾನಿ ನಾಮಾನಿ ತ್ರಿಸಂಧ್ಯಂ ಯಃ ಪಠೇನ್ನರಃ |
+ನ ಚ ವಿಘ್ನಭಯಂ ತಸ್ಯ ಸರ್ವಸಿದ್ಧಿಕರಂ ಪ್ರಭೋ || 5 ||
+
+ವಿದ್ಯಾರ್ಥೀ ಲಭತೇ ವಿದ್ಯಾಂ ಧನಾರ್ಥೀ ಲಭತೇ ಧನಮ್ |
+ಪುತ್ರಾರ್ಥೀ ಲಭತೇ ಪುತ್ರಾನ್ಮೋಕ್ಷಾರ್ಥೀ ಲಭತೇ ಗತಿಮ್ || 6 ||
+
+ಜಪೇದ್ಗಣಪತಿಸ್ತೋತ್ರಂ ಷಡ್ಭಿರ್ಮಾಸೈಃ ಫಲಂ ಲಭೇತ್ |
+ಸಂವತ್ಸರೇಣ ಸಿದ್ಧಿಂ ಚ ಲಭತೇ ನಾತ್ರ ಸಂಶಯಃ || 7 ||
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Ganesha Aarti -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="aarti">
+          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ಶ್ರೀ ಗಣೇಶ ಮಂಗಳ ಆರತಿ</h3>
+              <p class="text-[11px] text-ivory/80">Ganesha Aarti &bull; ಜಯ ದೇವ ಜಯ ದೇವ</p>
+            </div>
+            <button type="button" onclick="playPrayerAudio('aarti', 'aarti-ganesha.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
+              <span id="btnIcon-aarti">▶</span> Listen / ಕೇಳಿ
+            </button>
+          </div>
+          <div class="p-5 sm:p-6">
+            <audio id="audio-aarti" class="hidden w-full mb-4" controls preload="none">
+              <source src="aarti-ganesha.mp3" type="audio/mpeg" />
+            </audio>
+            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
+ಸುಖಕರ್ತಾ ದುಃಖಹರ್ತಾ ವಾರ್ತಾ ವಿಘ್ನಾಚೀ |
+ನೂರ್ವೀ ಪೂರ್ವೀ ಪ್ರೇಮ ಕೃಪಾ ಜಯಾಚೀ ||
+ಸರ್ವಾಂಗೀ ಸುಂದರ ಉಟಿ ಶೇಂದೂರಾಚೀ |
+ಕಂಠೀ ಝಳಕೇ ಮಾಳ ಮುಕ್ತಾಫಳಾಂಚೀ || 1 ||
+
+ಜಯ ದೇವ ಜಯ ದೇವ ಜಯ ಮಂಗಳಮೂರ್ತಿ |
+ದರ್ಶನಮಾತ್ರೇ ಮನಕಾಮನಾ ಪೂರ್ತಿ ||
+
+ರತ್ನಖಚಿತ ಫರಾ ತುಜ ಗೌರೀಕುಮರಾ |
+ಚಂದನಾಚೀ ಉಟಿ ಕುಂಕುಮ ಕೇಶರಾ ||
+ಹೀರೇ ಜಡಿತ ಮುಕುಟ ಶೋಭತೋ ಬರಾ |
+ರುಣಝುಣುತೀ ನೂಪುರೇ ಚರಣೀ ಘಾಗರಿಯಾ || 2 ||
+
+ಜಯ ದೇವ ಜಯ ದೇವ ಜಯ ಮಂಗಳಮೂರ್ತಿ |
+ದರ್ಶನಮಾತ್ರೇ ಮನಕಾಮನಾ ಪೂರ್ತಿ ||
+
+ಲಂಬೋದರ ಪೀತಾಂಬರ ಫಣಿವರ ವಂದನಾ |
+ಸರಳ ಸೋಂಡ ವಕ್ರತುಂಡ ತ್ರಿನಯನಾ ||
+ದಾಸ ರಾಮಾಚಾ ವಾಟ ಪಾಹೇ ಸದನಾ |
+ಸಂಕಟೀ ಪಾವಾವೇ ನಿರ್ವಾಣೀ ರಕ್ಷಾವೇ ಸುರವರ ವಂದನಾ || 3 ||
+
+ಜಯ ದೇವ ಜಯ ದೇವ ಜಯ ಮಂಗಳಮೂರ್ತಿ |
+ದರ್ಶನಮಾತ್ರೇ ಮನಕಾಮನಾ ಪೂರ್ತಿ ||
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Festival Bhajan -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="sloka">
+          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ಶ್ರೀ ಗಣೇಶ ಭಜನೆ</h3>
+              <p class="text-[11px] text-ivory/80">Festival Bhajan &bull; ಗಜಮುಖನೇ ಗಣಪತಿಯೇ</p>
+            </div>
+            <button type="button" onclick="playPrayerAudio('bhajan', 'bhajan-gajamukhane.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
+              <span id="btnIcon-bhajan">▶</span> Listen / ಕೇಳಿ
+            </button>
+          </div>
+          <div class="p-5 sm:p-6">
+            <audio id="audio-bhajan" class="hidden w-full mb-4" controls preload="none">
+              <source src="bhajan-gajamukhane.mp3" type="audio/mpeg" />
+            </audio>
+            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
+ಗಜಮುಖನೇ ಗಣಪತಿಯೇ ನಿನಗೇ ವಂದನೇ |
+ನಂಬಿದವರ ಬಾಳಿನ ಕಲ್ಪತರುವೇ ||
+
+ಮೂಷಿಕ ವಾಹನ ಮೋದಕ ಪ್ರಿಯನೇ |
+ಮಂಗಳಮೂರ್ತಿ ವಿನಾಯಕನೇ ||
+ಸಿದ್ಧಿವಿನಾಯಕ ಭಕ್ತರ ಬಂಧು |
+ಬೆಟ್ಟಹಲಸೂರಿನ ಪ್ರೀತಿಯ ಸಿಂಧು ||
+
+ಜಯ ಜಯ ಗಣಪತಿ ಮಂಗಳಮೂರ್ತಿ |
+ಸರ್ವರಿಗೂ ನೀಡು ಸುಖ ಶಾಂತಿ ||
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-[11px] text-gray-500 text-center mt-5">
+        <strong>Audio Note:</strong> Upload your own MP3 recordings (<code>aarti-vakratunda.mp3</code>, <code>aarti-sankatanashana.mp3</code>, <code>aarti-ganesha.mp3</code>, <code>bhajan-gajamukhane.mp3</code>) to the same GitHub folder to play studio/temple audio. If no MP3 is uploaded yet, tapping <strong>Listen / ಕೇಳಿ</strong> automatically plays a Kannada voice recitation using your phone's built-in speech reader.
+      </p>
     </div>
   </section>
 
@@ -2134,6 +2330,109 @@
     }
 
     renderInteractiveCalendar();
+
+    // ===== Prayers / Aarti, Slokas & Bhajans (Font-Size Toggle, Filter & Audio) =====
+    let prayerFontPx = 18;
+
+    function changePrayerFontSize(delta) {
+      prayerFontPx = Math.min(32, Math.max(14, prayerFontPx + delta));
+      document.querySelectorAll('.prayer-text').forEach(el => {
+        el.style.fontSize = prayerFontPx + 'px';
+      });
+    }
+
+    function resetPrayerFontSize() {
+      prayerFontPx = 18;
+      document.querySelectorAll('.prayer-text').forEach(el => {
+        el.style.fontSize = '18px';
+      });
+    }
+
+    function selectPrayerTab(cat) {
+      document.querySelectorAll('.ptab-btn').forEach(btn => {
+        if (btn.getAttribute('data-ptab') === cat) {
+          btn.className = 'ptab-btn px-3 py-1.5 rounded-full text-xs font-bold bg-maroon text-gold-light border border-gold transition';
+        } else {
+          btn.className = 'ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition';
+        }
+      });
+      document.querySelectorAll('.prayer-card').forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    let currentSpeakingId = null;
+
+    function playPrayerAudio(id, mp3File) {
+      const audioEl = document.getElementById('audio-' + id);
+      const iconEl = document.getElementById('btnIcon-' + id);
+
+      // Stop any ongoing speech synthesis
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (currentSpeakingId && currentSpeakingId !== id) {
+        const prevIcon = document.getElementById('btnIcon-' + currentSpeakingId);
+        if (prevIcon) prevIcon.innerText = '▶';
+      }
+
+      // If already speaking this prayer, stop it
+      if (currentSpeakingId === id) {
+        currentSpeakingId = null;
+        if (iconEl) iconEl.innerText = '▶';
+        if (audioEl) { audioEl.pause(); audioEl.classList.add('hidden'); }
+        return;
+      }
+
+      // Try playing the uploaded MP3 file first
+      if (audioEl) {
+        audioEl.classList.remove('hidden');
+        const playPromise = audioEl.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            currentSpeakingId = id;
+            if (iconEl) iconEl.innerText = '⏸';
+          }).catch(() => {
+            // MP3 not uploaded yet -> fallback to Kannada Web Speech API
+            audioEl.classList.add('hidden');
+            speakKannadaPrayer(id);
+          });
+        } else {
+          speakKannadaPrayer(id);
+        }
+      } else {
+        speakKannadaPrayer(id);
+      }
+    }
+
+    function speakKannadaPrayer(id) {
+      if (!('speechSynthesis' in window)) {
+        alert('Audio playback is not supported on this browser. Please upload the MP3 file to GitHub.');
+        return;
+      }
+      const card = document.getElementById('audio-' + id).closest('.prayer-card');
+      const text = card.querySelector('.prayer-text').innerText.trim();
+      const iconEl = document.getElementById('btnIcon-' + id);
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'kn-IN';
+      utter.rate = 0.85;
+      utter.onend = () => {
+        if (iconEl) iconEl.innerText = '▶';
+        currentSpeakingId = null;
+      };
+      utter.onerror = () => {
+        if (iconEl) iconEl.innerText = '▶';
+        currentSpeakingId = null;
+      };
+      currentSpeakingId = id;
+      if (iconEl) iconEl.innerText = '⏹';
+      window.speechSynthesis.speak(utter);
+    }
 
     // ===== Subtle Scroll Animations (Fade-In on Scroll) =====
     (function () {
