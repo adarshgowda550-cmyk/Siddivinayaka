@@ -661,9 +661,23 @@
 
       <!-- Live Festival Countdown -->
       <div class="mb-10 bg-white rounded-2xl shadow-lg gold-border p-6 md:p-8 text-center max-w-4xl mx-auto">
-        <span class="inline-block bg-saffron/15 text-saffron-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+        <span id="countdownBadge" class="inline-block bg-saffron/15 text-saffron-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
           Next Major Festival / ಮುಂದಿನ ಪ್ರಮುಖ ಉತ್ಸವ
         </span>
+
+        <!-- Multi-Event Switcher Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-2 mb-3">
+          <button type="button" onclick="selectCountdownFestival(0)" data-cd-idx="0" class="cd-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-gold/60 bg-ivory text-maroon hover:bg-gold/20 transition">
+            Basava Jayanthi
+          </button>
+          <button type="button" onclick="selectCountdownFestival(1)" data-cd-idx="1" class="cd-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-gold/60 bg-ivory text-maroon hover:bg-gold/20 transition">
+            Ganesha Chaturthi
+          </button>
+          <button type="button" onclick="selectCountdownFestival(2)" data-cd-idx="2" class="cd-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-gold/60 bg-ivory text-maroon hover:bg-gold/20 transition">
+            Kannada Rajyotsava
+          </button>
+        </div>
+
         <h3 id="countdownTitle" class="text-2xl sm:text-3xl font-serif font-bold text-maroon mt-1">
           Ganesha Chaturthi 2027
         </h3>
@@ -1433,23 +1447,58 @@
       }
     ];
 
+    let selectedCountdownIdx = null;
+
+    function selectCountdownFestival(idx) {
+      selectedCountdownIdx = idx;
+      updateCountdown();
+    }
+
     function updateCountdown() {
       const now = Date.now();
-      const next = festivals.find(f => f.target > now);
+      const nextAutoIdx = festivals.findIndex(f => f.target > now);
+      if (selectedCountdownIdx === null) {
+        selectedCountdownIdx = nextAutoIdx >= 0 ? nextAutoIdx : 0;
+      }
+      const active = festivals[selectedCountdownIdx];
       const titleEl = document.getElementById('countdownTitle');
       const subEl = document.getElementById('countdownSubtitle');
       const statusEl = document.getElementById('countdownStatus');
+      const badgeEl = document.getElementById('countdownBadge');
 
-      if (!next) {
+      // Highlight active pill
+      document.querySelectorAll('.cd-pill').forEach((btn, i) => {
+        if (i === selectedCountdownIdx) {
+          btn.className = 'cd-pill px-3 py-1.5 rounded-full text-xs font-bold border border-gold bg-maroon text-gold-light shadow transition';
+        } else {
+          btn.className = 'cd-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-gold/60 bg-ivory text-maroon hover:bg-gold/20 transition';
+        }
+      });
+
+      if (!active) {
         if (titleEl) titleEl.innerText = 'Stay Tuned for 2028 Festivals';
         if (statusEl) statusEl.innerText = 'New schedule will be announced soon.';
         return;
       }
 
-      if (titleEl) titleEl.innerText = next.name;
-      if (subEl) subEl.innerText = next.kannada;
+      if (badgeEl) {
+        badgeEl.innerText = (selectedCountdownIdx === nextAutoIdx)
+          ? 'Next Major Festival / ಮುಂದಿನ ಪ್ರಮುಖ ಉತ್ಸವ'
+          : 'Selected Festival / ಆಯ್ಕೆ ಮಾಡಿದ ಉತ್ಸವ';
+      }
+      if (titleEl) titleEl.innerText = active.name;
+      if (subEl) subEl.innerText = active.kannada;
 
-      const diff = next.target - now;
+      const diff = active.target - now;
+      if (diff <= 0) {
+        document.getElementById('cdDays').innerText = '00';
+        document.getElementById('cdHours').innerText = '00';
+        document.getElementById('cdMins').innerText = '00';
+        document.getElementById('cdSecs').innerText = '00';
+        if (statusEl) statusEl.innerText = 'This festival has already passed for 2027.';
+        return;
+      }
+
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
@@ -1459,6 +1508,7 @@
       document.getElementById('cdHours').innerText = String(hours).padStart(2, '0');
       document.getElementById('cdMins').innerText = String(mins).padStart(2, '0');
       document.getElementById('cdSecs').innerText = String(secs).padStart(2, '0');
+      if (statusEl) statusEl.innerText = 'Tap any festival pill above to peek at its live countdown (IST).';
     }
 
     updateCountdown();
