@@ -871,30 +871,39 @@
     </div>
   </section>
 
-  <!-- Aarti, Slokas & Bhajans (#prayers) - Kannada with Audio & Font-Size Toggle -->
+  <!-- Aarti, Slokas & Bhajans (#prayers) - Deity-wise Kannada Cards with YouTube Links -->
   <section id="prayers" class="py-16 px-4 bg-white border-t border-gold/30">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <div class="text-center mb-8">
-        <h2 class="text-3xl font-serif font-bold text-maroon">Aarti, Slokas &amp; Bhajans</h2>
-        <p class="text-saffron-dark font-kannada font-semibold text-xl mt-1">ಆರತಿ, ಶ್ಲೋಕಗಳು ಮತ್ತು ಭಜನೆಗಳು</p>
-        <p class="text-xs text-gray-600 mt-2">Tap to read in Kannada during poojas &bull; Use <strong>A- / A+</strong> for larger text &bull; Tap <strong>▶ Play</strong> for audio</p>
+        <h2 class="text-3xl font-serif font-bold text-maroon">Prayers, Shlokas &amp; Bhajans</h2>
+        <p class="text-saffron-dark font-kannada font-semibold text-xl mt-1">ಆರತಿ, ಶ್ಲೋಕಗಳು ಮತ್ತು ಭಕ್ತಿ ಗೀತೆಗಳು</p>
+        <p class="text-xs text-gray-600 mt-2">Choose a deity below to read in Kannada &bull; Use <strong>A- / A+</strong> for larger text &bull; Tap <strong>▶ Play on YouTube</strong> to listen</p>
         <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
       </div>
 
-      <!-- Font Size & Audio Controls Bar -->
+      <!-- Deity Filter & Font-Size Controls -->
       <div class="bg-ivory rounded-2xl border border-gold/60 p-4 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="selectPrayerTab('all')" data-ptab="all" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-bold bg-maroon text-gold-light border border-gold transition">
             All / ಎಲ್ಲವೂ
           </button>
-          <button type="button" onclick="selectPrayerTab('aarti')" data-ptab="aarti" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
-            ಆರತಿ (Aarti)
+          <button type="button" onclick="selectPrayerTab('ganesha')" data-ptab="ganesha" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಗಣೇಶ (Ganesha)
           </button>
-          <button type="button" onclick="selectPrayerTab('stotram')" data-ptab="stotram" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
-            ಸ್ತೋತ್ರ (Stotram)
+          <button type="button" onclick="selectPrayerTab('shiva')" data-ptab="shiva" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಶಿವ (Shiva)
           </button>
-          <button type="button" onclick="selectPrayerTab('sloka')" data-ptab="sloka" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
-            ಶ್ಲೋಕ &amp; ಭಜನೆ
+          <button type="button" onclick="selectPrayerTab('lakshmi')" data-ptab="lakshmi" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಲಕ್ಷ್ಮೀ (Lakshmi)
+          </button>
+          <button type="button" onclick="selectPrayerTab('raghavendra')" data-ptab="raghavendra" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ರಾಘವೇಂದ್ರ (Raghavendra)
+          </button>
+          <button type="button" onclick="selectPrayerTab('saibaba')" data-ptab="saibaba" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಸಾಯಿ ಬಾಬಾ (Sai Baba)
+          </button>
+          <button type="button" onclick="selectPrayerTab('hanuman')" data-ptab="hanuman" class="ptab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-maroon border border-gold/60 hover:bg-gold/20 transition">
+            ಹನುಮಾನ್ (Hanuman)
           </button>
         </div>
 
@@ -912,27 +921,23 @@
         </div>
       </div>
 
-      <!-- Prayer Cards -->
-      <div id="prayersContainer" class="space-y-6">
+      <!-- 6 Deity Cards Grid -->
+      <div id="prayersContainer" class="grid md:grid-cols-2 gap-6">
 
-        <!-- 1. Vakratunda Mahakaya -->
-        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="sloka">
-          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ವಕ್ರತುಂಡ ಮಹಾಕಾಯ ಶ್ಲೋಕ</h3>
-              <p class="text-[11px] text-ivory/80">Vakratunda Mahakaya &bull; ಶುಭಾರಂಭದ ಪ್ರಾರ್ಥನೆ</p>
+        <!-- 1. Ganesha Card -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-cat="ganesha">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-kannada text-lg font-bold text-gold-light">ಶ್ರೀ ಗಣೇಶ (Ganesha)</h3>
+                <p class="text-[11px] text-ivory/80 font-kannada">ವಕ್ರತುಂಡ ಮಹಾಕಾಯ &amp; ಗಜಮುಖನೇ ಗಣಪತಿಯೇ</p>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=Sankata+Nashana+Ganesha+Stotram+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/80 transition inline-flex items-center gap-1.5">
+                ▶ Play on YouTube
+              </a>
             </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="playPrayerAudio('vakratunda', 'aarti-vakratunda.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
-                <span id="btnIcon-vakratunda">▶</span> Listen / ಕೇಳಿ
-              </button>
-            </div>
-          </div>
-          <div class="p-5 sm:p-6">
-            <audio id="audio-vakratunda" class="hidden w-full mb-4" controls preload="none">
-              <source src="aarti-vakratunda.mp3" type="audio/mpeg" />
-            </audio>
-            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
+            <div class="p-5">
+              <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 17px;">
 ವಕ್ರತುಂಡ ಮಹಾಕಾಯ ಸೂರ್ಯಕೋಟಿ ಸಮಪ್ರಭ |
 ನಿರ್ವಿಘ್ನಂ ಕುರು ಮೇ ದೇವ ಸರ್ವಕಾರ್ಯೇಷು ಸರ್ವದಾ ||
 
@@ -940,128 +945,178 @@
 ಕಪಿತ್ಥ ಜಂಬೂಫಲ ಸಾರಭಕ್ಷಿತಂ |
 ಉಮಾಸುತಂ ಶೋಕ ವಿನಾಶಕಾರಣಂ
 ನಮಾಮಿ ವಿಘ್ನೇಶ್ವರ ಪಾದ ಪಂಕಜಂ ||
-            </div>
-          </div>
-        </div>
 
-        <!-- 2. Sankata Nashana Ganesha Stotram -->
-        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="stotram">
-          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ಸಂಕಟನಾಶನ ಗಣೇಶ ಸ್ತೋತ್ರಂ</h3>
-              <p class="text-[11px] text-ivory/80">Sankata Nashana Ganesha Stotram &bull; ನಾರದ ಪುರಾಣ</p>
-            </div>
-            <button type="button" onclick="playPrayerAudio('sankata', 'aarti-sankatanashana.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
-              <span id="btnIcon-sankata">▶</span> Listen / ಕೇಳಿ
-            </button>
-          </div>
-          <div class="p-5 sm:p-6">
-            <audio id="audio-sankata" class="hidden w-full mb-4" controls preload="none">
-              <source src="aarti-sankatanashana.mp3" type="audio/mpeg" />
-            </audio>
-            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
-ಪ್ರಣಮ್ಯ ಶಿರಸಾ ದೇವಂ ಗೌರೀಪುತ್ರಂ ವಿನಾಯಕಮ್ |
-ಭಕ್ತಾವಾಸಂ ಸ್ಮರೇನ್ನಿತ್ಯಂ ಆಯುಃಕಾಮಾರ್ಥಸಿದ್ಧಯೇ || 1 ||
-
-ಪ್ರಥಮಂ ವಕ್ರತುಂಡಂ ಚ ಏಕದಂತಂ ದ್ವಿತೀಯಕಮ್ |
-ತೃತೀಯಂ ಕೃಷ್ಣಪಿಂಗಾಕ್ಷಂ ಗಜವಕ್ತ್ರಂ ಚತುರ್ಥಕಮ್ || 2 ||
-
-ಲಂಬೋದರಂ ಪಂಚಮಂ ಚ ಷಷ್ಠಂ ವಿಕಟಮೇವ ಚ |
-ಸಪ್ತಮಂ ವಿಘ್ನರಾಜಂ ಚ ಧೂಮ್ರವರ್ಣಂ ತಥಾಷ್ಟಮಮ್ || 3 ||
-
-ನವಮಂ ಫಾಲಚಂದ್ರಂ ಚ ದಶಮಂ ತು ವಿನಾಯಕಮ್ |
-ಏಕಾದಶಂ ಗಣಪತಿಂ ದ್ವಾದಶಂ ತು ಗಜಾನನಮ್ || 4 ||
-
-ದ್ವಾದಶೈತಾನಿ ನಾಮಾನಿ ತ್ರಿಸಂಧ್ಯಂ ಯಃ ಪಠೇನ್ನರಃ |
-ನ ಚ ವಿಘ್ನಭಯಂ ತಸ್ಯ ಸರ್ವಸಿದ್ಧಿಕರಂ ಪ್ರಭೋ || 5 ||
-
-ವಿದ್ಯಾರ್ಥೀ ಲಭತೇ ವಿದ್ಯಾಂ ಧನಾರ್ಥೀ ಲಭತೇ ಧನಮ್ |
-ಪುತ್ರಾರ್ಥೀ ಲಭತೇ ಪುತ್ರಾನ್ಮೋಕ್ಷಾರ್ಥೀ ಲಭತೇ ಗತಿಮ್ || 6 ||
-
-ಜಪೇದ್ಗಣಪತಿಸ್ತೋತ್ರಂ ಷಡ್ಭಿರ್ಮಾಸೈಃ ಫಲಂ ಲಭೇತ್ |
-ಸಂವತ್ಸರೇಣ ಸಿದ್ಧಿಂ ಚ ಲಭತೇ ನಾತ್ರ ಸಂಶಯಃ || 7 ||
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Ganesha Aarti -->
-        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="aarti">
-          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ಶ್ರೀ ಗಣೇಶ ಮಂಗಳ ಆರತಿ</h3>
-              <p class="text-[11px] text-ivory/80">Ganesha Aarti &bull; ಜಯ ದೇವ ಜಯ ದೇವ</p>
-            </div>
-            <button type="button" onclick="playPrayerAudio('aarti', 'aarti-ganesha.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
-              <span id="btnIcon-aarti">▶</span> Listen / ಕೇಳಿ
-            </button>
-          </div>
-          <div class="p-5 sm:p-6">
-            <audio id="audio-aarti" class="hidden w-full mb-4" controls preload="none">
-              <source src="aarti-ganesha.mp3" type="audio/mpeg" />
-            </audio>
-            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
-ಸುಖಕರ್ತಾ ದುಃಖಹರ್ತಾ ವಾರ್ತಾ ವಿಘ್ನಾಚೀ |
-ನೂರ್ವೀ ಪೂರ್ವೀ ಪ್ರೇಮ ಕೃಪಾ ಜಯಾಚೀ ||
-ಸರ್ವಾಂಗೀ ಸುಂದರ ಉಟಿ ಶೇಂದೂರಾಚೀ |
-ಕಂಠೀ ಝಳಕೇ ಮಾಳ ಮುಕ್ತಾಫಳಾಂಚೀ || 1 ||
-
-ಜಯ ದೇವ ಜಯ ದೇವ ಜಯ ಮಂಗಳಮೂರ್ತಿ |
-ದರ್ಶನಮಾತ್ರೇ ಮನಕಾಮನಾ ಪೂರ್ತಿ ||
-
-ರತ್ನಖಚಿತ ಫರಾ ತುಜ ಗೌರೀಕುಮರಾ |
-ಚಂದನಾಚೀ ಉಟಿ ಕುಂಕುಮ ಕೇಶರಾ ||
-ಹೀರೇ ಜಡಿತ ಮುಕುಟ ಶೋಭತೋ ಬರಾ |
-ರುಣಝುಣುತೀ ನೂಪುರೇ ಚರಣೀ ಘಾಗರಿಯಾ || 2 ||
-
-ಜಯ ದೇವ ಜಯ ದೇವ ಜಯ ಮಂಗಳಮೂರ್ತಿ |
-ದರ್ಶನಮಾತ್ರೇ ಮನಕಾಮನಾ ಪೂರ್ತಿ ||
-
-ಲಂಬೋದರ ಪೀತಾಂಬರ ಫಣಿವರ ವಂದನಾ |
-ಸರಳ ಸೋಂಡ ವಕ್ರತುಂಡ ತ್ರಿನಯನಾ ||
-ದಾಸ ರಾಮಾಚಾ ವಾಟ ಪಾಹೇ ಸದನಾ |
-ಸಂಕಟೀ ಪಾವಾವೇ ನಿರ್ವಾಣೀ ರಕ್ಷಾವೇ ಸುರವರ ವಂದನಾ || 3 ||
-
-ಜಯ ದೇವ ಜಯ ದೇವ ಜಯ ಮಂಗಳಮೂರ್ತಿ |
-ದರ್ಶನಮಾತ್ರೇ ಮನಕಾಮನಾ ಪೂರ್ತಿ ||
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Festival Bhajan -->
-        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden" data-cat="sloka">
-          <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-kannada text-lg sm:text-xl font-bold text-gold-light">ಶ್ರೀ ಗಣೇಶ ಭಜನೆ</h3>
-              <p class="text-[11px] text-ivory/80">Festival Bhajan &bull; ಗಜಮುಖನೇ ಗಣಪತಿಯೇ</p>
-            </div>
-            <button type="button" onclick="playPrayerAudio('bhajan', 'bhajan-gajamukhane.mp3')" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold transition flex items-center gap-1.5">
-              <span id="btnIcon-bhajan">▶</span> Listen / ಕೇಳಿ
-            </button>
-          </div>
-          <div class="p-5 sm:p-6">
-            <audio id="audio-bhajan" class="hidden w-full mb-4" controls preload="none">
-              <source src="bhajan-gajamukhane.mp3" type="audio/mpeg" />
-            </audio>
-            <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 18px;">
 ಗಜಮುಖನೇ ಗಣಪತಿಯೇ ನಿನಗೇ ವಂದನೇ |
 ನಂಬಿದವರ ಬಾಳಿನ ಕಲ್ಪತರುವೇ ||
-
-ಮೂಷಿಕ ವಾಹನ ಮೋದಕ ಪ್ರಿಯನೇ |
-ಮಂಗಳಮೂರ್ತಿ ವಿನಾಯಕನೇ ||
-ಸಿದ್ಧಿವಿನಾಯಕ ಭಕ್ತರ ಬಂಧು |
-ಬೆಟ್ಟಹಲಸೂರಿನ ಪ್ರೀತಿಯ ಸಿಂಧು ||
-
-ಜಯ ಜಯ ಗಣಪತಿ ಮಂಗಳಮೂರ್ತಿ |
-ಸರ್ವರಿಗೂ ನೀಡು ಸುಖ ಶಾಂತಿ ||
+              </div>
             </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-center">
+            <a href="https://www.youtube.com/results?search_query=Gajamukhane+Ganapathiye+Kannada+song" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-3 py-1 rounded-full hover:bg-gold/20 transition">
+              🎵 ಗಜಮುಖನೇ ಗಣಪತಿಯೇ (YouTube ↗)
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. Shiva Card -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-cat="shiva">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-kannada text-lg font-bold text-gold-light">ಶ್ರೀ ಶಿವ (Shiva)</h3>
+                <p class="text-[11px] text-ivory/80 font-kannada">ಬಿಲ್ವಾಷ್ಟಕಂ &amp; ಮಹಾಮೃತ್ಯುಂಜಯ ಮಂತ್ರ</p>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=Bilvashtakam+Kannada+lyrics" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/80 transition inline-flex items-center gap-1.5">
+                ▶ Play on YouTube
+              </a>
+            </div>
+            <div class="p-5">
+              <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 17px;">
+ಓಂ ತ್ರಯಂಬಕಂ ಯಜಾಮಹೇ ಸುಗಂಧಿಂ ಪುಷ್ಟಿವರ್ಧನಮ್ |
+ಉರ್ವಾರುಕಮಿವ ಬಂಧನಾನ್ ಮೃತ್ಯೋರ್ಮುಕ್ಷೀಯ ಮಾಮೃತಾತ್ ||
+
+ತ್ರಿದಳಂ ತ್ರಿಗುಣಾಕಾರಂ ತ್ರಿನೇತ್ರಂ ಚ ತ್ರಿಯಾಯುಧಮ್ |
+ತ್ರಿಜನ್ಮ ಪಾಪಸಂಹಾರಂ ಏಕಬಿಲ್ವಂ ಶಿವಾರ್ಪಣಮ್ ||
+
+ಓಂ ನಮಃ ಶಿವಾಯ | ಶಂಭೋ ಶಂಕರ ಮಹಾದೇವ ||
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-center">
+            <a href="https://www.youtube.com/results?search_query=Mahamrityunjaya+Mantra+108+times" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-3 py-1 rounded-full hover:bg-gold/20 transition">
+              🎵 ಮಹಾಮೃತ್ಯುಂಜಯ ಮಂತ್ರ (YouTube ↗)
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Lakshmi Card -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-cat="lakshmi">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-kannada text-lg font-bold text-gold-light">ಶ್ರೀ ಲಕ್ಷ್ಮೀ (Lakshmi)</h3>
+                <p class="text-[11px] text-ivory/80 font-kannada">ಮಹಾಲಕ್ಷ್ಮೀ ಅಷ್ಟಕಂ &amp; ಭಾಗ್ಯದ ಲಕ್ಷ್ಮೀ ಬಾರಮ್ಮ</p>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=Bhagyada+Lakshmi+Baramma+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/80 transition inline-flex items-center gap-1.5">
+                ▶ Play on YouTube
+              </a>
+            </div>
+            <div class="p-5">
+              <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 17px;">
+ನಮಸ್ತೇಽಸ್ತು ಮಹಾಮಾಯೇ ಶ್ರೀಪೀಠೇ ಸುರಪೂಜಿತೇ |
+ಶಂಖಚಕ್ರಗದಾಹಸ್ತೇ ಮಹಾಲಕ್ಷ್ಮೀ ನಮೋಽಸ್ತು ತೇ ||
+
+ಭಾಗ್ಯದ ಲಕ್ಷ್ಮೀ ಬಾರಮ್ಮಾ ನಮ್ಮಮ್ಮ ನೀ ಸೌಭಾಗ್ಯದ ಲಕ್ಷ್ಮೀ ಬಾರಮ್ಮಾ |
+ಗೆಜ್ಜೆ ಕಾಲ್ಗಳ ಧ್ವನಿಯ ತೋರುತ ಹೆಜ್ಜೆಯ ಮೇಲೆ ಹೆಜ್ಜೆಯನಿಕ್ಕುತ
+ಸಜ್ಜನ ಸಾಧು ಪೂಜೆಯ ವೇಳೆಗೆ ಮಜ್ಜಿಗೆಯೊಳಗಿನ ಬೆಣ್ಣೆಯಂತೆ ||
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-center">
+            <a href="https://www.youtube.com/results?search_query=Mahalakshmi+Ashtakam+Kannada" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-3 py-1 rounded-full hover:bg-gold/20 transition">
+              🎵 ಮಹಾಲಕ್ಷ್ಮೀ ಅಷ್ಟಕಂ (YouTube ↗)
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Guru Raghavendra Card -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-cat="raghavendra">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-kannada text-lg font-bold text-gold-light">ಶ್ರೀ ಗುರು ರಾಘವೇಂದ್ರ (Raghavendra)</h3>
+                <p class="text-[11px] text-ivory/80 font-kannada">ಶ್ರೀ ರಾಘವೇಂದ್ರ ಸ್ತೋತ್ರ &amp; ಭಕ್ತಿ ಗೀತೆ</p>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=Sri+Raghavendra+Stotram+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/80 transition inline-flex items-center gap-1.5">
+                ▶ Play on YouTube
+              </a>
+            </div>
+            <div class="p-5">
+              <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 17px;">
+ಪೂಜ್ಯಾಯ ರಾಘವೇಂದ್ರಾಯ ಸತ್ಯಧರ್ಮ ರತಾಯ ಚ |
+ಭಜತಾಂ ಕಲ್ಪವೃಕ್ಷಾಯ ನಮತಾಂ ಕಾಮಧೇನವೇ ||
+
+ಓಂ ಶ್ರೀ ರಾಘವೇಂದ್ರಾಯ ನಮಃ ||
+
+ಬಾರೋ ಗುರು ರಾಘವೇಂದ್ರ ಬಾರೋ ದಯಾಸಿಂಧು |
+ಮಂತ್ರಾಲಯದ ವಾಸ ಭಕ್ತರ ಬಂಧು ||
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-center">
+            <a href="https://www.youtube.com/results?search_query=Baro+Guru+Raghavendra+Kannada+song" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-3 py-1 rounded-full hover:bg-gold/20 transition">
+              🎵 ಬಾರೋ ಗುರು ರಾಘವೇಂದ್ರ (YouTube ↗)
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. Sai Baba Card -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-cat="saibaba">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-kannada text-lg font-bold text-gold-light">ಶ್ರೀ ಸಾಯಿ ಬಾಬಾ (Sai Baba)</h3>
+                <p class="text-[11px] text-ivory/80 font-kannada">ಶಿರಡಿ ಸಾಯಿ ನಾಮಸ್ಮರಣೆ &amp; ಆರತಿ</p>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=Sai+Baba+Kannada+devotional+songs" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/80 transition inline-flex items-center gap-1.5">
+                ▶ Play on YouTube
+              </a>
+            </div>
+            <div class="p-5">
+              <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 17px;">
+ಓಂ ಶ್ರೀ ಸಾಯಿ ರಾಮ್ ಜೈ ಜೈ ಸಾಯಿ ರಾಮ್ |
+ಶಿರಡಿಯ ವಾಸ ಕರುಣಾಮಯ ಸಾಯಿ ರಾಮ್ ||
+
+ಶ್ರದ್ಧಾ ಮತ್ತು ಸಬೂರಿಯೇ ಬಾಳಿನ ದಾರಿ |
+ಸಕಲರ ಕಾಯುವ ಗುರು ಸಾಯಿ ಬಾಬಾ ||
+
+ಅನಂತಕೋಟಿ ಬ್ರಹ್ಮಾಂಡ ನಾಯಕ
+ರಾಜಾಧಿರಾಜ ಯೋಗಿರಾಜ ಪರಬ್ರಹ್ಮ
+ಶ್ರೀ ಸಚ್ಚಿದಾನಂದ ಸದ್ಗುರು ಸಾಯಿನಾಥ್ ಮಹಾರಾಜ್ ಕೀ ಜೈ ||
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-center">
+            <a href="https://www.youtube.com/results?search_query=Om+Sai+Ram+Aarti+Kannada" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-3 py-1 rounded-full hover:bg-gold/20 transition">
+              🎵 ಸಾಯಿ ಬಾಬಾ ಆರತಿ (YouTube ↗)
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. Hanuman Card -->
+        <div class="prayer-card bg-ivory rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-cat="hanuman">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-kannada text-lg font-bold text-gold-light">ಶ್ರೀ ಹನುಮಾನ್ (Hanuman)</h3>
+                <p class="text-[11px] text-ivory/80 font-kannada">ಹನುಮಾನ್ ಚಾಲೀಸಾ &amp; ಆಂಜನೇಯ ಶ್ಲೋಕ</p>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=Hanuman+Chalisa+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full border border-white/80 transition inline-flex items-center gap-1.5">
+                ▶ Play on YouTube
+              </a>
+            </div>
+            <div class="p-5">
+              <div class="prayer-text font-kannada text-gray-900 leading-relaxed whitespace-pre-line text-center font-medium" style="font-size: 17px;">
+ಬುದ್ಧಿರ್ಬಲಂ ಯಶೋ ಧೈರ್ಯಂ ನಿರ್ಭಯತ್ವಮರೋಗತಾ |
+ಅಜಾಡ್ಯಂ ವಾಕ್ಪಟುತ್ವಂ ಚ ಹನೂಮತ್ ಸ್ಮರಣಾದ್ಭವೇತ್ ||
+
+ಮನೋಜವಂ ಮಾರುತತುಲ್ಯವೇಗಂ
+ಜಿತೇಂದ್ರಿಯಂ ಬುದ್ಧಿಮತಾಂ ವರಿಷ್ಠಮ್ |
+ವಾತಾತ್ಮಜಂ ವಾನರಯೂಥಮುಖ್ಯಂ
+ಶ್ರೀರಾಮದೂತಂ ಶರಣಂ ಪ್ರಪದ್ಯೇ ||
+
+ಜೈ ಶ್ರೀ ರಾಮ್ | ಜೈ ಹನುಮಾನ್ ||
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-center">
+            <a href="https://www.youtube.com/results?search_query=Anjaneya+Kannada+bhakti+geethe" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-3 py-1 rounded-full hover:bg-gold/20 transition">
+              🎵 ಆಂಜನೇಯ ಭಕ್ತಿ ಗೀತೆ (YouTube ↗)
+            </a>
           </div>
         </div>
 
       </div>
-
-      <p class="text-[11px] text-gray-500 text-center mt-5">
-        <strong>Audio Note:</strong> Upload your own MP3 recordings (<code>aarti-vakratunda.mp3</code>, <code>aarti-sankatanashana.mp3</code>, <code>aarti-ganesha.mp3</code>, <code>bhajan-gajamukhane.mp3</code>) to the same GitHub folder to play studio/temple audio. If no MP3 is uploaded yet, tapping <strong>Listen / ಕೇಳಿ</strong> automatically plays a Kannada voice recitation using your phone's built-in speech reader.
-      </p>
     </div>
   </section>
 
