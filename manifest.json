@@ -1,0 +1,24 @@
+{
+  "name": "Shri Siddivinayaka Geleyara Balaga (R), Bettahalasuru",
+  "short_name": "SSGB Bettahalasuru",
+  "description": "Official app of Shri Siddivinayaka Geleyara Balaga (R), Bettahalasuru — Reg. No: DRB1/SOR/396/2024-2025 | Darpan ID: KA/2025/0672785.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#6B1111",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "14042.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "14042.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
