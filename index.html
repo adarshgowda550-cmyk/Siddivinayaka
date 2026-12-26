@@ -104,6 +104,7 @@
           <a href="#committee" class="hover:text-gold-light transition">Committee</a>
           <a href="#gallery" class="hover:text-gold-light transition">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
           <a href="#events" class="hover:text-gold-light transition">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
+          <a href="#membership" class="hover:text-gold-light transition">Join Us / ಸದಸ್ಯತ್ವ</a>
           <a href="#donations" class="bg-saffron hover:bg-saffron-dark text-white px-4 py-2 rounded-full border border-gold transition shadow">
             Donate / ದೇಣಿಗೆ
           </a>
@@ -126,6 +127,7 @@
       <a href="#committee" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Committee / ಸಮಿತಿ</a>
       <a href="#gallery" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
       <a href="#events" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
+      <a href="#membership" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Join Us / ಸದಸ್ಯತ್ವ</a>
       <a href="#donations" class="block py-2 border-b border-ivory/10 text-gold-light font-semibold">Donate / ದೇಣಿಗೆ</a>
       <a href="#contact" class="block py-2 hover:text-gold-light">Contact / ಸಂಪರ್ಕಿಸಿ</a>
     </div>
@@ -825,6 +827,110 @@
     </div>
   </section>
 
+  <!-- Membership Application -->
+  <section id="membership" class="py-16 px-4 bg-maroon/5 border-t border-gold/30">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-serif font-bold text-maroon">Membership Application</h2>
+        <p class="text-saffron-dark font-kannada font-semibold text-xl mt-1">ಸದಸ್ಯತ್ವ ಅರ್ಜಿ (ಅಜೀವ ಸದಸ್ಯತ್ವ)</p>
+        <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg gold-border p-6 md:p-10">
+        <!-- Life Membership Highlight Banner -->
+        <div class="bg-ivory border border-gold rounded-xl p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div>
+            <span class="inline-block bg-maroon text-gold-light text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+              Life Membership / ಅಜೀವ ಸದಸ್ಯತ್ವ
+            </span>
+            <h3 class="text-lg font-bold text-maroon mt-1">Open to all individuals aged 18 years &amp; above</h3>
+            <p class="text-xs font-kannada text-gray-700 mt-0.5">18 ವರ್ಷ ಮೇಲ್ಪಟ್ಟ ಸರ್ವರೂ ಅರ್ಹರಾಗಿರುತ್ತಾರೆ</p>
+          </div>
+          <div class="bg-white border-2 border-gold rounded-xl px-5 py-3 shadow-sm">
+            <div class="text-xs text-gray-500 uppercase tracking-wider">Life Membership Fee</div>
+            <div class="text-2xl font-bold text-maroon">₹1,000/-</div>
+            <div class="text-[11px] text-gray-600">+ ₹25/- Admission Fee</div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="membershipForm" onsubmit="submitMembership(event)" class="grid sm:grid-cols-2 gap-5 text-sm">
+          <div>
+            <label class="block font-semibold text-maroon mb-1" for="memName">Full Name / ಪೂರ್ಣ ಹೆಸರು *</label>
+            <input
+              type="text"
+              id="memName"
+              required
+              placeholder="Enter your full name"
+              class="w-full px-4 py-2.5 rounded-lg border border-gold/60 bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-maroon mb-1" for="memAge">Age / ವಯಸ್ಸು (18+) *</label>
+            <input
+              type="number"
+              id="memAge"
+              min="18"
+              max="110"
+              required
+              placeholder="e.g., 28"
+              class="w-full px-4 py-2.5 rounded-lg border border-gold/60 bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-maroon mb-1" for="memPhone">Mobile Number / ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *</label>
+            <input
+              type="tel"
+              id="memPhone"
+              pattern="[0-9]{10}"
+              required
+              placeholder="10-digit mobile number"
+              class="w-full px-4 py-2.5 rounded-lg border border-gold/60 bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-maroon mb-1" for="memOcc">Occupation / ಉದ್ಯೋಗ</label>
+            <input
+              type="text"
+              id="memOcc"
+              placeholder="e.g., Business, Student, Employee"
+              class="w-full px-4 py-2.5 rounded-lg border border-gold/60 bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-maroon mb-1" for="memAddress">Full Address / ವಿಳಾಸ *</label>
+            <textarea
+              id="memAddress"
+              rows="2"
+              required
+              placeholder="House No., Street, Village / Area, Pincode"
+              class="w-full px-4 py-2.5 rounded-lg border border-gold/60 bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            ></textarea>
+          </div>
+
+          <div class="sm:col-span-2 bg-ivory p-3.5 rounded-lg border border-gold/40 text-xs text-gray-700 leading-relaxed">
+            <strong>Note:</strong> Membership is <strong>Life Membership (₹1,000/- + ₹25/- admission fee)</strong>. Applications are reviewed by the President/General Secretary and approved by the Executive Committee as per the registered MOA &amp; Rules.
+            <br />
+            <span class="font-kannada">ಅರ್ಜಿಯನ್ನು ಅಧ್ಯಕ್ಷರು/ಪ್ರಧಾನ ಕಾರ್ಯದರ್ಶಿ ಪರಿಶೀಲಿಸಿ, ಕಾರ್ಯಕಾರಿ ಸಮಿತಿಯ ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಲಾಗುತ್ತದೆ.</span>
+          </div>
+
+          <div class="sm:col-span-2 text-center pt-2">
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold px-8 py-3.5 rounded-full shadow-lg transition transform hover:scale-[1.02]"
+            >
+              Submit Life Membership Application via WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact Us -->
   <section id="contact" class="py-16 px-4 bg-maroon text-ivory border-t-4 border-gold">
     <div class="max-w-5xl mx-auto">
@@ -1017,6 +1123,27 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Life Membership Form -> WhatsApp
+    function submitMembership(event) {
+      event.preventDefault();
+      const name = document.getElementById('memName').value.trim();
+      const age = document.getElementById('memAge').value.trim();
+      const phone = document.getElementById('memPhone').value.trim();
+      const occ = document.getElementById('memOcc').value.trim() || 'Not specified';
+      const address = document.getElementById('memAddress').value.trim();
+
+      const message =
+        `Namaskara! New Life Membership Application:%0A%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Age:* ${encodeURIComponent(age)}%0A` +
+        `*Mobile:* ${encodeURIComponent(phone)}%0A` +
+        `*Occupation:* ${encodeURIComponent(occ)}%0A` +
+        `*Address:* ${encodeURIComponent(address)}%0A` +
+        `*Membership Type:* Life Membership (₹1,000/- + ₹25/- admission fee)`;
+
+      window.open(`https://wa.me/919008926750?text=${message}`, '_blank', 'noopener,noreferrer');
+    }
   </script>
 </body>
 </html>
