@@ -128,6 +128,7 @@
           <a href="#committee" class="hover:text-gold-light transition">Committee</a>
           <a href="#gallery" class="hover:text-gold-light transition">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
           <a href="#events" class="hover:text-gold-light transition">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
+          <a href="#calendar" class="hover:text-gold-light transition">Calendar / ಕ್ಯಾಲೆಂಡರ್</a>
           <a href="#panchanga" class="hover:text-gold-light transition">Panchanga / ಪಂಚಾಂಗ</a>
           <a href="#membership" class="hover:text-gold-light transition">Join Us / ಸದಸ್ಯತ್ವ</a>
           <a href="#donations" class="bg-saffron hover:bg-saffron-dark text-white px-4 py-2 rounded-full border border-gold transition shadow">
@@ -152,6 +153,7 @@
       <a href="#committee" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Committee / ಸಮಿತಿ</a>
       <a href="#gallery" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
       <a href="#events" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
+      <a href="#calendar" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Calendar / ಕ್ಯಾಲೆಂಡರ್</a>
       <a href="#panchanga" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Panchanga / ಪಂಚಾಂಗ</a>
       <a href="#membership" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Join Us / ಸದಸ್ಯತ್ವ</a>
       <a href="#donations" class="block py-2 border-b border-ivory/10 text-gold-light font-semibold">Donate / ದೇಣಿಗೆ</a>
@@ -849,6 +851,78 @@
         <p class="text-sm font-kannada text-gray-700 pt-2">
           ನಿಮ್ಮ ಭಕ್ತಿಯ ಕಾಣಿಕೆ ಮತ್ತು ಸೇವೆಗಳನ್ನು PhonePe, Google Pay, Paytm, BHIM, WhatsApp Pay ಅಥವಾ Amazon Pay ಮೂಲಕ ಸಲ್ಲಿಸಬಹುದು.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Monthly Calendar (Events & Karnataka Public Holidays 2027) -->
+  <section id="calendar" class="py-16 px-4 bg-maroon/5 border-t border-gold/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-serif font-bold text-maroon">Interactive Calendar 2027</h2>
+        <p class="text-saffron-dark font-kannada font-semibold text-xl mt-1">2027 ರ ಕ್ಯಾಲೆಂಡರ್ (ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಸರ್ಕಾರಿ ರಜಾದಿನಗಳು)</p>
+        <p class="text-xs text-gray-600 mt-2">Karnataka Public Holidays &bull; SSGB Events &bull; Major Festivals</p>
+        <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg gold-border overflow-hidden">
+        <!-- Calendar Header / Controls -->
+        <div class="bg-maroon text-ivory px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeCalMonth(-1)" class="bg-maroon-dark hover:bg-gold hover:text-maroon text-gold-light font-bold px-3 py-1.5 rounded-lg border border-gold/50 transition text-sm" aria-label="Previous Month">
+              ◀ Prev
+            </button>
+            <button type="button" onclick="goCalToday()" class="bg-gold text-maroon font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-gold-light transition">
+              Today
+            </button>
+            <button type="button" onclick="changeCalMonth(1)" class="bg-maroon-dark hover:bg-gold hover:text-maroon text-gold-light font-bold px-3 py-1.5 rounded-lg border border-gold/50 transition text-sm" aria-label="Next Month">
+              Next ▶
+            </button>
+          </div>
+
+          <h3 id="calMonthYearTitle" class="text-xl sm:text-2xl font-serif font-bold text-gold-light text-center">
+            January 2027
+          </h3>
+
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> Public Holiday</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-saffron inline-block"></span> SSGB Event</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-maroon inline-block border border-gold"></span> Festival</span>
+          </div>
+        </div>
+
+        <!-- Day Names Header -->
+        <div class="grid grid-cols-7 bg-ivory border-b border-gold/60 text-center text-xs sm:text-sm font-bold text-maroon py-2.5">
+          <div class="text-red-700">Sun<br class="sm:hidden"><span class="hidden sm:inline font-kannada text-[10px] font-normal"> ಭಾನು</span></div>
+          <div>Mon<br class="sm:hidden"><span class="hidden sm:inline font-kannada text-[10px] font-normal"> ಸೋಮ</span></div>
+          <div>Tue<br class="sm:hidden"><span class="hidden sm:inline font-kannada text-[10px] font-normal"> ಮಂಗಳ</span></div>
+          <div>Wed<br class="sm:hidden"><span class="hidden sm:inline font-kannada text-[10px] font-normal"> ಬುಧ</span></div>
+          <div>Thu<br class="sm:hidden"><span class="hidden sm:inline font-kannada text-[10px] font-normal"> ಗುರು</span></div>
+          <div>Fri<br class="sm:hidden"><span class="hidden sm:inline font-kannada text-[10px] font-normal"> ಶುಕ್ರ</span></div>
+          <div class="text-saffron-dark">Sat<br class="sm:hidden"><span class="hidden sm:inline font-kannada text-[10px] font-normal"> ಶನಿ</span></div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calDaysGrid" class="grid grid-cols-7 divide-x divide-y divide-gold/20 bg-white text-xs sm:text-sm"></div>
+
+        <!-- Selected Day Details & Monthly Highlights -->
+        <div class="bg-ivory/80 border-t border-gold/40 p-4 sm:p-6 grid md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="text-sm font-bold text-maroon uppercase tracking-wider mb-2">
+              Selected Day Details / <span class="font-kannada normal-case">ಆಯ್ಕೆ ಮಾಡಿದ ದಿನದ ವಿವರ</span>
+            </h4>
+            <div id="calSelectedDetails" class="bg-white rounded-xl border border-gold/60 p-4 text-sm text-gray-700 min-h-[84px] flex flex-col justify-center">
+              Tap any highlighted date on the calendar above to view event or public holiday details.
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-maroon uppercase tracking-wider mb-2">
+              This Month's Holidays &amp; Events / <span class="font-kannada normal-case">ಈ ತಿಂಗಳ ರಜೆ &amp; ಹಬ್ಬಗಳು</span>
+            </h4>
+            <ul id="calMonthList" class="space-y-2 max-h-40 overflow-y-auto pr-1 text-xs sm:text-sm"></ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1831,6 +1905,185 @@
     resetPanchangaToday();
     renderMasikaFestivals();
 
+
+    // ===== Interactive Monthly Calendar 2027 (SSGB Events & Karnataka Public Holidays) =====
+    const CAL_EVENTS = {
+      // Karnataka Public Holidays & Major Observances (2026-2027)
+      "2026-12-25": [{ title: "Christmas", kn: "ಕ್ರಿಸ್‌ಮಸ್", type: "holiday", desc: "Public Holiday" }],
+      "2026-12-26": [{ title: "Akhuratha Sankashti Chaturthi", kn: "ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ", type: "festival", desc: "Moonrise puja for Lord Ganesha" }],
+
+      "2027-01-01": [{ title: "New Year's Day", kn: "ಹೊಸ ವರ್ಷದ ದಿನ", type: "festival", desc: "English New Year" }],
+      "2027-01-15": [{ title: "Makara Sankranti (Uttarayana)", kn: "ಮಕರ ಸಂಕ್ರಾಂತಿ", type: "holiday", desc: "Karnataka Public Holiday • Ellu-Bella celebration" }],
+      "2027-01-26": [{ title: "Republic Day & Angaraki Sankashti", kn: "ಗಣರಾಜ್ಯೋತ್ಸವ / ಅಂಗಾರಕಿ ಸಂಕಷ್ಟಿ", type: "holiday", desc: "National Holiday • Flag hoisting" }],
+
+      "2027-03-06": [{ title: "Maha Shivaratri", kn: "ಮಹಾ ಶಿವರಾತ್ರಿ", type: "holiday", desc: "Karnataka Public Holiday • All-night jagarane & Rudrabhisheka" }],
+      "2027-03-22": [{ title: "Holi / Phalguna Pournami", kn: "ಹೋಳಿ ಹುಣ್ಣಿಮೆ", type: "festival", desc: "Kamadahana & Festival of Colors" }],
+      "2027-03-26": [{ title: "Good Friday", kn: "ಗುಡ್ ಫ್ರೈಡೇ", type: "holiday", desc: "Karnataka Public Holiday" }],
+
+      "2027-04-07": [{ title: "Ugadi (Chandramana Ugadi)", kn: "ಯುಗಾದಿ ಹಬ್ಬ", type: "holiday", desc: "Karnataka Public Holiday • Kannada New Year" }],
+      "2027-04-14": [{ title: "Dr. B.R. Ambedkar Jayanti", kn: "ಡಾ. ಬಿ.ಆರ್. ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ", type: "holiday", desc: "Karnataka Public Holiday" }],
+      "2027-04-15": [{ title: "Sri Rama Navami", kn: "ಶ್ರೀ ರಾಮ ನವಮಿ", type: "festival", desc: "Birth anniversary of Lord Rama • Panaka & Kosambari" }],
+
+      "2027-05-01": [{ title: "May Day / Labour Day", kn: "ಕಾರ್ಮಿಕರ ದಿನಾಚರಣೆ", type: "holiday", desc: "Karnataka Public Holiday" }],
+      "2027-05-09": [
+        { title: "Basava Jayanthi (SSGB Event)", kn: "ಬಸವ ಜಯಂತಿ", type: "event", desc: "Morning Pooja & Prasad at SSGB, Bettahalasuru" },
+        { title: "Akshaya Tritiya", kn: "ಅಕ್ಷಯ ತೃತೀಯ", type: "holiday", desc: "Karnataka Public Holiday" }
+      ],
+
+      "2027-07-15": [{ title: "Ashadha (Devshayani) Ekadashi", kn: "ಆಷಾಢ ಏಕಾದಶಿ", type: "festival", desc: "Start of Chaturmasya vrata" }],
+      "2027-07-19": [{ title: "Guru Purnima", kn: "ಗುರು ಪೂರ್ಣಿಮಾ", type: "festival", desc: "Vedavyasa Jayanti & Guru worship" }],
+
+      "2027-08-07": [{ title: "Naga Panchami", kn: "ನಾಗ ಪಂಚಮಿ", type: "festival", desc: "Traditional worship of Nagadevate" }],
+      "2027-08-13": [{ title: "Varamahalakshmi Vrata", kn: "ವರಮಹಾಲಕ್ಷ್ಮಿ ವ್ರತ", type: "festival", desc: "Major Karnataka festival worshipping Goddess Lakshmi" }],
+      "2027-08-15": [{ title: "Independence Day", kn: "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ", type: "holiday", desc: "National Holiday • Flag hoisting" }],
+      "2027-08-25": [{ title: "Sri Krishna Janmashtami", kn: "ಶ್ರೀ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ", type: "festival", desc: "Midnight puja celebrating Lord Krishna" }],
+
+      "2027-09-03": [{ title: "Swarna Gowri Vratha", kn: "ಸ್ವರ್ಣ ಗೌರಿ ವ್ರತ", type: "festival", desc: "SSGB Festival Eve Preparations" }],
+      "2027-09-04": [{ title: "Ganesha Chaturthi (SSGB Flagship)", kn: "ಗಣೇಶ ಚತುರ್ಥಿ (ಪ್ರಮುಖ ಉತ್ಸವ)", type: "event", desc: "Annual Flagship Festival • Madhyahna Muhurat: 11:05 AM – 12:25 PM" }],
+      "2027-09-30": [{ title: "Mahalaya Amavasya", kn: "ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ", type: "holiday", desc: "Karnataka Public Holiday • Sarvapitru Amavasya" }],
+
+      "2027-10-01": [{ title: "Navaratri Begins", kn: "ನವರಾತ್ರಿ ಆರಂಭ", type: "festival", desc: "Start of nine nights of Devi worship" }],
+      "2027-10-02": [{ title: "Gandhi Jayanti", kn: "ಗಾಂಧಿ ಜಯಂತಿ", type: "holiday", desc: "National Holiday" }],
+      "2027-10-09": [{ title: "Ayudha Pooja (Maha Navami)", kn: "ಆಯುಧ ಪೂಜೆ", type: "holiday", desc: "Karnataka Public Holiday" }],
+      "2027-10-10": [{ title: "Vijayadashami (Dasara)", kn: "ವಿಜಯದಶಮಿ / ದಸರಾ", type: "holiday", desc: "Karnataka Public Holiday" }],
+      "2027-10-29": [{ title: "Naraka Chaturdashi (Deepavali)", kn: "ನರಕ ಚತುರ್ದಶಿ / ದೀಪಾವಳಿ", type: "holiday", desc: "Karnataka Public Holiday" }],
+      "2027-10-30": [{ title: "Deepavali Lakshmi Puja", kn: "ಲಕ್ಷ್ಮೀ ಪೂಜೆ / ಅಮಾವಾಸ್ಯೆ", type: "festival", desc: "Festival of Lights" }],
+
+      "2027-11-01": [
+        { title: "Kannada Rajyotsava (SSGB Event)", kn: "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ", type: "event", desc: "Karnataka Public Holiday • Flag Hoisting & Cultural Programs at SSGB" },
+        { title: "Bali Padyami", kn: "ಬಲಿಪಾಡ್ಯಮಿ", type: "holiday", desc: "Karnataka Public Holiday" }
+      ],
+      "2027-11-14": [{ title: "Kartika Pournami (Deepotsava)", kn: "ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ (ದೀಪೋತ್ಸವ)", type: "festival", desc: "Laksha Deepotsava" }],
+
+      "2027-12-09": [{ title: "Vaikuntha Ekadashi", kn: "ವೈಕುಂಠ ಏಕಾದಶಿ", type: "festival", desc: "Gita Jayanti & Vaikuntha Dwara darshan" }],
+      "2027-12-25": [{ title: "Christmas", kn: "ಕ್ರಿಸ್‌ಮಸ್", type: "holiday", desc: "Public Holiday" }]
+    };
+
+    const CAL_MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    let calCurrentYear = 2027;
+    let calCurrentMonth = 0; // 0 = Jan
+
+    function getCalBadgeClass(type) {
+      if (type === 'event') return 'bg-saffron text-white';
+      if (type === 'holiday') return 'bg-red-600 text-white';
+      return 'bg-maroon text-gold-light';
+    }
+
+    function selectCalDay(isoKey, displayDate) {
+      const box = document.getElementById('calSelectedDetails');
+      const items = CAL_EVENTS[isoKey] || [];
+      if (!box) return;
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="font-bold text-maroon mb-1">${displayDate}</div><div class="text-gray-500 text-xs">No major SSGB events or Karnataka public holidays listed for this day.</div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="font-bold text-maroon mb-2">${displayDate}</div>` +
+        items.map(it => `
+          <div class="mb-2 last:mb-0 pb-2 last:pb-0 border-b last:border-b-0 border-gold/30">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${getCalBadgeClass(it.type)}">${it.type === 'event' ? 'SSGB Event' : (it.type === 'holiday' ? 'Public Holiday' : 'Festival')}</span>
+              <span class="font-bold text-maroon">${it.title}</span>
+            </div>
+            <div class="font-kannada text-xs text-saffron-dark mt-0.5">${it.kn}</div>
+            <div class="text-xs text-gray-600 mt-0.5">${it.desc}</div>
+          </div>
+        `).join('');
+    }
+
+    function renderInteractiveCalendar() {
+      const titleEl = document.getElementById('calMonthYearTitle');
+      const gridEl = document.getElementById('calDaysGrid');
+      const listEl = document.getElementById('calMonthList');
+      if (!titleEl || !gridEl || !listEl) return;
+
+      titleEl.innerText = `${CAL_MONTH_NAMES[calCurrentMonth]} ${calCurrentYear}`;
+
+      const firstDay = new Date(calCurrentYear, calCurrentMonth, 1).getDay();
+      const daysInMonth = new Date(calCurrentYear, calCurrentMonth + 1, 0).getDate();
+      const today = new Date();
+      const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div class="h-16 sm:h-20 bg-ivory/40"></div>`;
+      }
+
+      const monthItems = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(calCurrentMonth + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        const iso = `${calCurrentYear}-${mm}-${dd}`;
+        const items = CAL_EVENTS[iso] || [];
+        const isToday = iso === todayIso;
+        const dow = new Date(calCurrentYear, calCurrentMonth, d).getDay();
+        const displayDate = `${d} ${CAL_MONTH_NAMES[calCurrentMonth]} ${calCurrentYear}`;
+
+        if (items.length > 0) {
+          items.forEach(it => monthItems.push({ day: d, iso, displayDate, ...it }));
+        }
+
+        const dots = items.slice(0, 3).map(it => {
+          const color = it.type === 'event' ? 'bg-saffron' : (it.type === 'holiday' ? 'bg-red-500' : 'bg-maroon');
+          return `<span class="w-2 h-2 rounded-full ${color} inline-block" title="${it.title}"></span>`;
+        }).join('');
+
+        const label = items[0] ? `<div class="hidden sm:block text-[10px] leading-tight truncate mt-0.5 font-medium ${items[0].type === 'holiday' ? 'text-red-700' : (items[0].type === 'event' ? 'text-saffron-dark' : 'text-maroon')}">${items[0].title}</div>` : '';
+
+        cells += `
+          <button type="button" onclick="selectCalDay('${iso}', '${displayDate}')" class="h-16 sm:h-20 p-1 sm:p-1.5 text-left flex flex-col justify-between hover:bg-saffron/10 transition focus:outline-none focus:bg-gold/20 ${isToday ? 'bg-gold/15 ring-2 ring-inset ring-saffron' : ''}">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs sm:text-sm font-bold ${dow === 0 ? 'text-red-600' : 'text-maroon'} ${isToday ? 'underline' : ''}">${d}</span>
+              <div class="flex gap-0.5">${dots}</div>
+            </div>
+            ${label}
+          </button>`;
+      }
+
+      gridEl.innerHTML = cells;
+
+      if (monthItems.length === 0) {
+        listEl.innerHTML = `<li class="text-gray-500 text-xs">No major SSGB events or Karnataka public holidays listed for ${CAL_MONTH_NAMES[calCurrentMonth]} ${calCurrentYear}.</li>`;
+      } else {
+        listEl.innerHTML = monthItems.map(it => `
+          <li class="flex items-start justify-between gap-2 bg-white border border-gold/40 rounded-lg px-3 py-2 cursor-pointer hover:bg-gold/10" onclick="selectCalDay('${it.iso}', '${it.displayDate}')">
+            <div>
+              <span class="font-bold text-maroon">${it.day} ${CAL_MONTH_NAMES[calCurrentMonth].slice(0, 3)}:</span>
+              <span class="font-medium text-gray-800">${it.title}</span>
+              <div class="font-kannada text-[11px] text-saffron-dark">${it.kn}</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${getCalBadgeClass(it.type)}">${it.type === 'event' ? 'Event' : (it.type === 'holiday' ? 'Holiday' : 'Festival')}</span>
+          </li>
+        `).join('');
+      }
+    }
+
+    function changeCalMonth(delta) {
+      calCurrentMonth += delta;
+      if (calCurrentMonth < 0) {
+        calCurrentMonth = 11;
+        calCurrentYear -= 1;
+      } else if (calCurrentMonth > 11) {
+        calCurrentMonth = 0;
+        calCurrentYear += 1;
+      }
+      renderInteractiveCalendar();
+    }
+
+    function goCalToday() {
+      const now = new Date();
+      calCurrentYear = now.getFullYear();
+      calCurrentMonth = now.getMonth();
+      renderInteractiveCalendar();
+      const iso = `${calCurrentYear}-${String(calCurrentMonth + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      selectCalDay(iso, `${now.getDate()} ${CAL_MONTH_NAMES[calCurrentMonth]} ${calCurrentYear}`);
+    }
+
+    renderInteractiveCalendar();
 
     // ===== Subtle Scroll Animations (Fade-In on Scroll) =====
     (function () {
