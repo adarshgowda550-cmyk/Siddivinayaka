@@ -24,6 +24,13 @@
 
   <!-- Browser Theme Color -->
   <meta name="theme-color" content="#6B1111" />
+  <!-- PWA / Installable App Support -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="14042.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SSGB" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +75,22 @@
     }
     .hero-pattern {
       background: linear-gradient(135deg, #4A0A0A 0%, #6B1111 55%, #8B1E1E 100%);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -1808,6 +1831,32 @@
     resetPanchangaToday();
     renderMasikaFestivals();
 
+
+    // ===== Subtle Scroll Animations (Fade-In on Scroll) =====
+    (function () {
+      const targets = document.querySelectorAll(
+        '#about > div, #committee .grid > div, #committee > div > .bg-white, #gallery .grid > div, #events .grid > div, #events > div > .bg-white, #donations > div, #panchanga > div > div, #membership > div > div, #contact .grid > div'
+      );
+      targets.forEach((el, idx) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        targets.forEach(el => observer.observe(el));
+      } else {
+        targets.forEach(el => el.classList.add('visible'));
+      }
+    })();
   </script>
 </body>
 </html>
