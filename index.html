@@ -129,6 +129,7 @@
           <a href="#gallery" class="hover:text-gold-light transition shrink-0">Gallery</a>
           <a href="#events" class="hover:text-gold-light transition shrink-0">Events</a>
           <a href="#prayers" class="hover:text-gold-light transition shrink-0">Prayers</a>
+          <a href="#children" class="hover:text-gold-light transition shrink-0">Children</a>
           <a href="#calendar" class="hover:text-gold-light transition shrink-0">Calendar</a>
           <a href="#panchanga" class="hover:text-gold-light transition shrink-0">Panchanga</a>
           <a href="#membership" class="hover:text-gold-light transition shrink-0">Join Us</a>
@@ -155,6 +156,7 @@
       <a href="#gallery" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
       <a href="#events" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
       <a href="#prayers" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Prayers / ಸ್ತೋತ್ರಗಳು</a>
+      <a href="#children" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Children / ಮಕ್ಕಳ ಕಥೆಗಳು</a>
       <a href="#calendar" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Calendar / ಕ್ಯಾಲೆಂಡರ್</a>
       <a href="#panchanga" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Panchanga / ಪಂಚಾಂಗ</a>
       <a href="#membership" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Join Us / ಸದಸ್ಯತ್ವ</a>
@@ -1144,6 +1146,156 @@
             <a href="https://www.youtube.com/results?search_query=Hanuman+Chalisa+Kannada" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">🎵 ಹನುಮಾನ್ ಚಾಲೀಸಾ ↗</a>
             <a href="https://www.youtube.com/results?search_query=Anjaneya+Kannada+bhakti+geethe" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">🎵 ಆಂಜನೇಯ ಗೀತೆ ↗</a>
             <a href="https://www.youtube.com/results?search_query=Maruti+Stotra+Kannada" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-white border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">🎵 ಮಾರುತಿ ಸ್ತೋತ್ರ ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Children Corner (#children) - Cartoon Stories of Ganesha, Krishna, Hanuman & Shiva -->
+  <section id="children" class="py-16 px-4 bg-ivory border-t border-gold/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-serif font-bold text-maroon">Children's Story Corner</h2>
+        <p class="text-saffron-dark font-kannada font-semibold text-xl mt-1">ಮಕ್ಕಳ ಕಥೆಗಳು (ಗಣೇಶ, ಕೃಷ್ಣ, ಹನುಮಾನ್ ಮತ್ತು ಶಿವ)</p>
+        <p class="text-xs text-gray-600 mt-2">Short moral &amp; mythological cartoon stories with YouTube watch links for kids</p>
+        <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+      </div>
+
+      <!-- Character Filter Pills -->
+      <div class="bg-white rounded-2xl border border-gold/60 p-4 mb-6 flex flex-wrap items-center justify-center gap-2 shadow-sm">
+        <button type="button" onclick="selectChildTab('all')" data-ctab="all" class="ctab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-maroon text-gold-light border border-gold transition">
+          All Stories / ಎಲ್ಲಾ ಕಥೆಗಳು
+        </button>
+        <button type="button" onclick="selectChildTab('ganesha')" data-ctab="ganesha" class="ctab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory text-maroon border border-gold/60 hover:bg-gold/20 transition">
+          🐘 Lord Ganesha
+        </button>
+        <button type="button" onclick="selectChildTab('krishna')" data-ctab="krishna" class="ctab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory text-maroon border border-gold/60 hover:bg-gold/20 transition">
+          🦚 Lord Krishna
+        </button>
+        <button type="button" onclick="selectChildTab('hanuman')" data-ctab="hanuman" class="ctab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory text-maroon border border-gold/60 hover:bg-gold/20 transition">
+          🐒 Lord Hanuman
+        </button>
+        <button type="button" onclick="selectChildTab('shiva')" data-ctab="shiva" class="ctab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory text-maroon border border-gold/60 hover:bg-gold/20 transition">
+          🔱 Lord Shiva
+        </button>
+      </div>
+
+      <!-- Stories Grid -->
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Ganesha Stories -->
+        <div class="child-card bg-white rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-char="ganesha">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-gold-light">Lord Ganesha — The Race Around Parents</h3>
+                <p class="font-kannada text-xs text-ivory/85">ಗಣೇಶನ ಜಾಣ್ಮೆಯ ಕಥೆ (ಮಕ್ಕಳ ಕಾರ್ಟೂನ್ ಕಥೆ)</p>
+              </div>
+              <span class="bg-saffron text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Ganesha</span>
+            </div>
+            <div class="p-5 text-sm text-gray-700 space-y-3">
+              <p>Lord Ganesha and Kartikeya raced around the universe to win a divine fruit. While Kartikeya zoomed off on his peacock, Ganesha circled his parents Shiva and Parvati—declaring they were his entire world—and won.</p>
+              <p class="font-kannada text-xs text-gray-800 bg-ivory p-3 rounded-xl border border-gold/40">
+                <strong>ನೀತಿ:</strong> ತಂದೆ-ತಾಯಿಯರ ಗೌರವ ಮತ್ತು ಬುದ್ಧಿವಂತಿಕೆ ಬಲಕ್ಕಿಂತ ಶ್ರೇಷ್ಠ.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-between items-center">
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://www.youtube.com/results?search_query=Ganesha+race+around+parents+cartoon+story" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Race Story ↗</a>
+              <a href="https://www.youtube.com/results?search_query=Ganesha+modak+story+for+kids+cartoon" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Modak Surprise ↗</a>
+              <a href="https://www.youtube.com/results?search_query=why+Ganesha+cursed+moon+cartoon+story" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Moon Lesson ↗</a>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=Lord+Ganesha+cartoon+story+for+kids+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+              ▶ Watch Cartoon ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Krishna Stories -->
+        <div class="child-card bg-white rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-char="krishna">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-gold-light">Lord Krishna — Lifting Govardhana Hill</h3>
+                <p class="font-kannada text-xs text-ivory/85">ಗೋವರ್ಧನ ಗಿರಿಯ ಕಥೆ (ಮಕ್ಕಳ ಕಾರ್ಟೂನ್ ಕಥೆ)</p>
+              </div>
+              <span class="bg-saffron text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Krishna</span>
+            </div>
+            <div class="p-5 text-sm text-gray-700 space-y-3">
+              <p>When heavy rains threatened Gokula, young Krishna lifted the entire Govardhana Hill on his little finger like an umbrella, sheltering villagers, cows, and calves until the storm passed.</p>
+              <p class="font-kannada text-xs text-gray-800 bg-ivory p-3 rounded-xl border border-gold/40">
+                <strong>ನೀತಿ:</strong> ಒಗ್ಗಟ್ಟು ಮತ್ತು ಧೈರ್ಯವಿದ್ದರೆ ಯಾವುದೇ ಕಷ್ಟವನ್ನು ಎದುರಿಸಬಹುದು.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-between items-center">
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://www.youtube.com/results?search_query=Little+Krishna+Govardhana+hill+cartoon" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Govardhana ↗</a>
+              <a href="https://www.youtube.com/results?search_query=Little+Krishna+makhan+chor+cartoon" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Makhan Chor ↗</a>
+              <a href="https://www.youtube.com/results?search_query=Krishna+Sudama+friendship+cartoon+story" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Sudama ↗</a>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=Little+Krishna+cartoon+story+Govardhana+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+              ▶ Watch Cartoon ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Hanuman Stories -->
+        <div class="child-card bg-white rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-char="hanuman">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-gold-light">Lord Hanuman — Leaping for the Sun</h3>
+                <p class="font-kannada text-xs text-ivory/85">ಬಾಲ ಹನುಮಂತನ ಕಥೆ (ಮಕ್ಕಳ ಕಾರ್ಟೂನ್ ಕಥೆ)</p>
+              </div>
+              <span class="bg-saffron text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Hanuman</span>
+            </div>
+            <div class="p-5 text-sm text-gray-700 space-y-3">
+              <p>Mistaking the glowing morning sun for a ripe fruit, curious little Hanuman leaped across the sky. Later, guided by humility and devotion, he crossed the ocean to help Lord Rama.</p>
+              <p class="font-kannada text-xs text-gray-800 bg-ivory p-3 rounded-xl border border-gold/40">
+                <strong>ನೀತಿ:</strong> ನಮ್ರತೆ ಮತ್ತು ನಿಷ್ಠೆಯಿಂದ ನಮ್ಮ ಶಕ್ತಿ ಸಾರ್ಥಕವಾಗುತ್ತದೆ.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-between items-center">
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://www.youtube.com/results?search_query=Bal+Hanuman+swallowing+sun+cartoon" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Sun Leap ↗</a>
+              <a href="https://www.youtube.com/results?search_query=Hanuman+Sanjeevani+mountain+cartoon+story" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Sanjeevani ↗</a>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=Bal+Hanuman+cartoon+story+for+kids+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+              ▶ Watch Cartoon ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Shiva Stories -->
+        <div class="child-card bg-white rounded-2xl shadow-md gold-border overflow-hidden flex flex-col justify-between" data-char="shiva">
+          <div>
+            <div class="bg-maroon text-ivory px-5 py-3.5 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-gold-light">Lord Shiva — Samudra Manthana &amp; Blue Throat</h3>
+                <p class="font-kannada text-xs text-ivory/85">ನೀಲಕಂಠ ಶಿವನ ಕಥೆ (ಮಕ್ಕಳ ಕಾರ್ಟೂನ್ ಕಥೆ)</p>
+              </div>
+              <span class="bg-saffron text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Shiva</span>
+            </div>
+            <div class="p-5 text-sm text-gray-700 space-y-3">
+              <p>When deadly poison emerged during the churning of the ocean, Lord Shiva drank it to protect all living beings, holding it in his throat so it turned blue—earning the name Neelakanta.</p>
+              <p class="font-kannada text-xs text-gray-800 bg-ivory p-3 rounded-xl border border-gold/40">
+                <strong>ನೀತಿ:</strong> ಇತರರ ಒಳಿತಿಗಾಗಿ ತ್ಯಾಗ ಮಾಡುವುದೇ ನಿಜವಾದ ಶೌರ್ಯ.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 flex flex-wrap gap-2 justify-between items-center">
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://www.youtube.com/results?search_query=Samudra+Manthan+Lord+Shiva+cartoon+story" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Neelakanta ↗</a>
+              <a href="https://www.youtube.com/results?search_query=Ganga+descent+Lord+Shiva+locks+cartoon" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold bg-ivory border border-gold text-maroon px-2.5 py-1 rounded-full hover:bg-gold/20 transition">▶ Ganga Story ↗</a>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=Lord+Shiva+cartoon+story+for+kids+Kannada" target="_blank" rel="noopener noreferrer" class="bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+              ▶ Watch Cartoon ↗
+            </a>
           </div>
         </div>
 
@@ -2518,6 +2670,24 @@
       currentSpeakingId = id;
       if (iconEl) iconEl.innerText = '⏹';
       window.speechSynthesis.speak(utter);
+    }
+
+    // ===== Children Corner Filter =====
+    function selectChildTab(charName) {
+      document.querySelectorAll('.ctab-btn').forEach(btn => {
+        if (btn.getAttribute('data-ctab') === charName) {
+          btn.className = 'ctab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-maroon text-gold-light border border-gold transition';
+        } else {
+          btn.className = 'ctab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ivory text-maroon border border-gold/60 hover:bg-gold/20 transition';
+        }
+      });
+      document.querySelectorAll('.child-card').forEach(card => {
+        if (charName === 'all' || card.getAttribute('data-char') === charName) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
     }
 
     // ===== Subtle Scroll Animations (Fade-In on Scroll) =====
