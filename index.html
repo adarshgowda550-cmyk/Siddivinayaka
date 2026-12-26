@@ -99,47 +99,47 @@
   <!-- Sticky Header & Navigation -->
   <header class="sticky top-0 z-50 bg-maroon text-ivory shadow-lg border-b-2 border-gold">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20">
+      <div class="flex items-center justify-between gap-4 min-h-[4rem] md:min-h-[5rem] py-2">
         <!-- Logo & Title -->
-        <a href="#home" class="flex items-center space-x-3">
+        <a href="#home" class="flex items-center gap-2.5 shrink-0">
           <img
             src="14042.jpg"
             alt="Shri Siddivinayaka Geleyara Balaga Logo"
-            class="w-11 h-11 md:w-12 md:h-12 rounded-full object-cover border-2 border-gold bg-ivory"
+            class="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover border-2 border-gold bg-ivory shrink-0"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <div class="hidden w-11 h-11 md:w-12 md:h-12 rounded-full border-2 border-gold bg-saffron text-white items-center justify-center font-bold text-lg">
+          <div class="hidden w-10 h-10 md:w-11 md:h-11 rounded-full border-2 border-gold bg-saffron text-white items-center justify-center font-bold text-lg shrink-0">
             ॐ
           </div>
           <div class="leading-tight">
-            <div class="text-xs sm:text-sm md:text-base font-serif font-bold text-gold-light tracking-wide">
-              SHRI SIDDIVINAYAKA GELEYARA BALAGA (R) BETTAHALASURU
+            <div class="text-[11px] lg:text-xs font-serif font-bold text-gold-light tracking-wide whitespace-nowrap">
+              SHRI SIDDIVINAYAKA GELEYARA BALAGA (R)
             </div>
-            <div class="text-xs font-kannada text-ivory/90">
+            <div class="text-[10px] lg:text-[11px] font-kannada text-ivory/90 whitespace-nowrap">
               ಶ್ರೀ ಸಿದ್ಧಿವಿನಾಯಕ ಗೆಳೆಯರ ಬಳಗ (ರಿ), ಬೆಟ್ಟಹಲಸೂರು
             </div>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
-          <a href="#home" class="hover:text-gold-light transition">Home</a>
-          <a href="#about" class="hover:text-gold-light transition">About / ನಮ್ಮ ಬಗ್ಗೆ</a>
-          <a href="#committee" class="hover:text-gold-light transition">Committee</a>
-          <a href="#gallery" class="hover:text-gold-light transition">Gallery / ಛಾಯಾಚಿತ್ರಗಳು</a>
-          <a href="#events" class="hover:text-gold-light transition">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
-          <a href="#prayers" class="hover:text-gold-light transition">Prayers / ಸ್ತೋತ್ರಗಳು</a>
-          <a href="#calendar" class="hover:text-gold-light transition">Calendar / ಕ್ಯಾಲೆಂಡರ್</a>
-          <a href="#panchanga" class="hover:text-gold-light transition">Panchanga / ಪಂಚಾಂಗ</a>
-          <a href="#membership" class="hover:text-gold-light transition">Join Us / ಸದಸ್ಯತ್ವ</a>
-          <a href="#donations" class="bg-saffron hover:bg-saffron-dark text-white px-4 py-2 rounded-full border border-gold transition shadow">
-            Donate / ದೇಣಿಗೆ
+        <nav class="hidden lg:flex items-center gap-3 xl:gap-4 text-xs font-medium whitespace-nowrap">
+          <a href="#home" class="hover:text-gold-light transition shrink-0">Home</a>
+          <a href="#about" class="hover:text-gold-light transition shrink-0">About</a>
+          <a href="#committee" class="hover:text-gold-light transition shrink-0">Committee</a>
+          <a href="#gallery" class="hover:text-gold-light transition shrink-0">Gallery</a>
+          <a href="#events" class="hover:text-gold-light transition shrink-0">Events</a>
+          <a href="#prayers" class="hover:text-gold-light transition shrink-0">Prayers</a>
+          <a href="#calendar" class="hover:text-gold-light transition shrink-0">Calendar</a>
+          <a href="#panchanga" class="hover:text-gold-light transition shrink-0">Panchanga</a>
+          <a href="#membership" class="hover:text-gold-light transition shrink-0">Join Us</a>
+          <a href="#donations" class="bg-saffron hover:bg-saffron-dark text-white px-3.5 py-1.5 rounded-full border border-gold transition shadow shrink-0">
+            Donate
           </a>
-          <a href="#contact" class="hover:text-gold-light transition">Contact</a>
+          <a href="#contact" class="hover:text-gold-light transition shrink-0">Contact</a>
         </nav>
 
-        <!-- Mobile Menu Button -->
-        <button id="menuBtn" class="md:hidden p-2 rounded-md text-gold-light hover:bg-maroon-light focus:outline-none" aria-label="Toggle Menu">
+        <!-- Mobile / Tablet Menu Button -->
+        <button id="menuBtn" class="lg:hidden p-2 rounded-md text-gold-light hover:bg-maroon-light focus:outline-none shrink-0" aria-label="Toggle Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -148,7 +148,7 @@
     </div>
 
     <!-- Mobile Navigation Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-maroon-dark border-t border-gold/40 px-4 pt-2 pb-4 space-y-2 text-sm">
+    <div id="mobileMenu" class="hidden lg:hidden bg-maroon-dark border-t border-gold/40 px-4 pt-2 pb-4 space-y-2 text-sm">
       <a href="#home" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Home / ಮುಖಪುಟ</a>
       <a href="#about" class="block py-2 border-b border-ivory/10 hover:text-gold-light">About / ನಮ್ಮ ಬಗ್ಗೆ</a>
       <a href="#committee" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Committee / ಸಮಿತಿ</a>
