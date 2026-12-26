@@ -109,6 +109,7 @@
             Donate / ದೇಣಿಗೆ
           </a>
           <a href="#contact" class="hover:text-gold-light transition">Contact</a>
+          <a href="#admin" class="text-gold-light hover:text-white border border-gold/60 px-3 py-1 rounded-full text-xs transition">Admin</a>
         </nav>
 
         <!-- Mobile Menu Button -->
@@ -129,7 +130,8 @@
       <a href="#events" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Events / ಕಾರ್ಯಕ್ರಮಗಳು</a>
       <a href="#membership" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Join Us / ಸದಸ್ಯತ್ವ</a>
       <a href="#donations" class="block py-2 border-b border-ivory/10 text-gold-light font-semibold">Donate / ದೇಣಿಗೆ</a>
-      <a href="#contact" class="block py-2 hover:text-gold-light">Contact / ಸಂಪರ್ಕಿಸಿ</a>
+      <a href="#contact" class="block py-2 border-b border-ivory/10 hover:text-gold-light">Contact / ಸಂಪರ್ಕಿಸಿ</a>
+      <a href="#admin" class="block py-2 text-gold-light font-semibold">Admin Portal / ಆಡಳಿತ ವಿಭಾಗ</a>
     </div>
   </header>
 
@@ -989,6 +991,116 @@
     </div>
   </section>
 
+  <!-- Admin Portal: Membership Applications -->
+  <section id="admin" class="py-16 px-4 bg-ivory border-t-4 border-gold">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-serif font-bold text-maroon">Admin Portal</h2>
+        <p class="text-saffron-dark font-kannada font-semibold text-xl mt-1">ಆಡಳಿತ ವಿಭಾಗ — ಸದಸ್ಯತ್ವ ಅರ್ಜಿಗಳ ನಿರ್ವಹಣೆ</p>
+        <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+      </div>
+
+      <!-- Admin Login View -->
+      <div id="adminLoginCard" class="max-w-md mx-auto bg-white rounded-2xl shadow-lg gold-border p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-maroon text-gold-light flex items-center justify-center text-2xl border-2 border-gold">
+          🔒
+        </div>
+        <h3 class="text-xl font-bold text-maroon mb-1">Admin Login</h3>
+        <p class="text-xs text-gray-600 mb-6">Restricted to authorized committee members</p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
+          <div>
+            <label class="block text-xs font-semibold text-maroon mb-1" for="adminPass">Admin Password / PIN</label>
+            <input
+              type="password"
+              id="adminPass"
+              required
+              placeholder="Enter Admin PIN"
+              class="w-full px-4 py-2.5 rounded-lg border border-gold/60 bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            />
+          </div>
+          <p id="adminLoginError" class="hidden text-xs text-red-600 font-medium">Incorrect PIN. Please try again.</p>
+          <button
+            type="submit"
+            class="w-full bg-maroon hover:bg-maroon-light text-gold-light font-semibold py-2.5 rounded-full border border-gold transition shadow"
+          >
+            Login to Applications Dashboard
+          </button>
+        </form>
+        <p class="text-[11px] text-gray-500 mt-4">
+          Default PIN: <code class="bg-ivory px-1.5 py-0.5 rounded border border-gold/40">SSGB2025</code> (you can change this inside <code>index.html</code>)
+        </p>
+      </div>
+
+      <!-- Admin Dashboard View (Hidden until login) -->
+      <div id="adminDashboard" class="hidden">
+        <!-- Summary Stats & Actions -->
+        <div class="grid sm:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-xl shadow gold-border p-4 text-center">
+            <div class="text-xs text-gray-500 uppercase tracking-wider">Total Applications</div>
+            <div id="statTotal" class="text-3xl font-bold text-maroon mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-xl shadow border border-amber-300 p-4 text-center">
+            <div class="text-xs text-amber-700 uppercase tracking-wider">Pending</div>
+            <div id="statPending" class="text-3xl font-bold text-amber-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-xl shadow border border-green-300 p-4 text-center">
+            <div class="text-xs text-green-700 uppercase tracking-wider">Approved</div>
+            <div id="statApproved" class="text-3xl font-bold text-green-700 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-xl shadow border border-red-300 p-4 text-center">
+            <div class="text-xs text-red-700 uppercase tracking-wider">Rejected</div>
+            <div id="statRejected" class="text-3xl font-bold text-red-600 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="setAdminFilter('All')" id="filterAll" class="px-4 py-1.5 rounded-full font-semibold bg-maroon text-gold-light border border-gold">All</button>
+            <button onclick="setAdminFilter('Pending')" id="filterPending" class="px-4 py-1.5 rounded-full font-semibold bg-white text-maroon border border-gold/60 hover:bg-ivory">Pending</button>
+            <button onclick="setAdminFilter('Approved')" id="filterApproved" class="px-4 py-1.5 rounded-full font-semibold bg-white text-maroon border border-gold/60 hover:bg-ivory">Approved</button>
+            <button onclick="setAdminFilter('Rejected')" id="filterRejected" class="px-4 py-1.5 rounded-full font-semibold bg-white text-maroon border border-gold/60 hover:bg-ivory">Rejected</button>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="exportApplicationsCSV()" class="bg-saffron hover:bg-saffron-dark text-white text-xs font-semibold px-4 py-2 rounded-full border border-gold transition shadow">
+              ⬇ Export CSV
+            </button>
+            <button onclick="handleAdminLogout()" class="bg-white hover:bg-gray-100 text-maroon text-xs font-semibold px-4 py-2 rounded-full border border-gold transition">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="bg-white rounded-2xl shadow-md gold-border overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-maroon text-gold-light">
+                  <th class="py-3 px-4 font-semibold">#</th>
+                  <th class="py-3 px-4 font-semibold">Submitted</th>
+                  <th class="py-3 px-4 font-semibold">Applicant Details</th>
+                  <th class="py-3 px-4 font-semibold">Address</th>
+                  <th class="py-3 px-4 font-semibold text-center">Status</th>
+                  <th class="py-3 px-4 font-semibold text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminApplicationsBody" class="divide-y divide-gold/20 text-gray-800">
+                <tr>
+                  <td colspan="6" class="py-8 text-center text-gray-500">No applications yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-gray-600 mt-4 text-center">
+          Note: Applications submitted on this browser are saved locally via browser storage (<code>localStorage</code>). For multi-device real-time syncing across all committee phones, connect this tab to Firebase Firestore.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="bg-maroon-dark text-ivory/80 text-center py-6 px-4 text-xs sm:text-sm border-t border-gold/30">
     <p>&copy; 2027 SHRI SIDDIVINAYAKA GELEYARA BALAGA (R) BETTAHALASURU. Reg. No: DRB1/SOR/396/2024-2025 | Darpan ID: KA/2025/0672785. All Rights Reserved.</p>
@@ -1124,7 +1236,24 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Life Membership Form -> WhatsApp
+    // ===== Membership Storage & Admin Portal =====
+    const ADMIN_PIN = 'SSGB2025';
+    const STORAGE_KEY = 'ssgb_life_membership_apps';
+    let currentAdminFilter = 'All';
+
+    function getApplications() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveApplications(apps) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+    }
+
+    // Life Membership Form -> Save to Admin Portal + Open WhatsApp
     function submitMembership(event) {
       event.preventDefault();
       const name = document.getElementById('memName').value.trim();
@@ -1132,6 +1261,20 @@
       const phone = document.getElementById('memPhone').value.trim();
       const occ = document.getElementById('memOcc').value.trim() || 'Not specified';
       const address = document.getElementById('memAddress').value.trim();
+
+      const apps = getApplications();
+      apps.unshift({
+        id: 'APP-' + Date.now().toString().slice(-6),
+        submittedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        name,
+        age,
+        phone,
+        occupation: occ,
+        address,
+        status: 'Pending'
+      });
+      saveApplications(apps);
+      renderAdminApplications();
 
       const message =
         `Namaskara! New Life Membership Application:%0A%0A` +
@@ -1142,7 +1285,123 @@
         `*Address:* ${encodeURIComponent(address)}%0A` +
         `*Membership Type:* Life Membership (₹1,000/- + ₹25/- admission fee)`;
 
+      document.getElementById('membershipForm').reset();
+      alert('Application submitted! It is now visible in the Admin Portal and opening in WhatsApp.');
       window.open(`https://wa.me/919008926750?text=${message}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const pin = document.getElementById('adminPass').value.trim();
+      const err = document.getElementById('adminLoginError');
+      if (pin === ADMIN_PIN) {
+        err.classList.add('hidden');
+        document.getElementById('adminLoginCard').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        renderAdminApplications();
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('adminLoginCard').classList.remove('hidden');
+      document.getElementById('adminPass').value = '';
+    }
+
+    function setAdminFilter(status) {
+      currentAdminFilter = status;
+      ['All', 'Pending', 'Approved', 'Rejected'].forEach(s => {
+        const btn = document.getElementById('filter' + s);
+        if (!btn) return;
+        if (s === status) {
+          btn.className = 'px-4 py-1.5 rounded-full font-semibold bg-maroon text-gold-light border border-gold';
+        } else {
+          btn.className = 'px-4 py-1.5 rounded-full font-semibold bg-white text-maroon border border-gold/60 hover:bg-ivory';
+        }
+      });
+      renderAdminApplications();
+    }
+
+    function updateApplicationStatus(id, newStatus) {
+      const apps = getApplications();
+      const idx = apps.findIndex(a => a.id === id);
+      if (idx === -1) return;
+      apps[idx].status = newStatus;
+      saveApplications(apps);
+      renderAdminApplications();
+    }
+
+    function deleteApplication(id) {
+      if (!confirm('Delete this application permanently?')) return;
+      const apps = getApplications().filter(a => a.id !== id);
+      saveApplications(apps);
+      renderAdminApplications();
+    }
+
+    function renderAdminApplications() {
+      const apps = getApplications();
+      const tbody = document.getElementById('adminApplicationsBody');
+      if (!tbody) return;
+
+      document.getElementById('statTotal').innerText = apps.length;
+      document.getElementById('statPending').innerText = apps.filter(a => a.status === 'Pending').length;
+      document.getElementById('statApproved').innerText = apps.filter(a => a.status === 'Approved').length;
+      document.getElementById('statRejected').innerText = apps.filter(a => a.status === 'Rejected').length;
+
+      const filtered = currentAdminFilter === 'All' ? apps : apps.filter(a => a.status === currentAdminFilter);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-gray-500">No applications found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((app, idx) => {
+        let badge = 'bg-amber-100 text-amber-800 border-amber-300';
+        if (app.status === 'Approved') badge = 'bg-green-100 text-green-800 border-green-300';
+        if (app.status === 'Rejected') badge = 'bg-red-100 text-red-800 border-red-300';
+
+        return `
+          <tr class="hover:bg-ivory/70">
+            <td class="py-3 px-4 font-semibold text-maroon whitespace-nowrap">${idx + 1}<div class="text-[10px] text-gray-400 font-normal">${app.id}</div></td>
+            <td class="py-3 px-4 whitespace-nowrap text-gray-600">${app.submittedAt}</td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-maroon">${app.name}</div>
+              <div class="text-xs text-gray-600">Age: ${app.age} | ${app.occupation}</div>
+              <a href="tel:${app.phone}" class="text-xs text-saffron-dark font-medium hover:underline">📞 ${app.phone}</a>
+            </td>
+            <td class="py-3 px-4 max-w-xs text-gray-700">${app.address}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${badge}">${app.status}</span>
+            </td>
+            <td class="py-3 px-4 text-center whitespace-nowrap space-x-1">
+              <button onclick="updateApplicationStatus('${app.id}', 'Approved')" class="bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3 py-1 rounded-full transition" title="Approve">Approve</button>
+              <button onclick="updateApplicationStatus('${app.id}', 'Rejected')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1 rounded-full transition" title="Reject">Reject</button>
+              <button onclick="deleteApplication('${app.id}')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-semibold px-2.5 py-1 rounded-full transition" title="Delete">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportApplicationsCSV() {
+      const apps = getApplications();
+      if (apps.length === 0) {
+        alert('No applications to export.');
+        return;
+      }
+      const headers = ['ID', 'Submitted At', 'Name', 'Age', 'Mobile', 'Occupation', 'Address', 'Status'];
+      const rows = apps.map(a => [a.id, a.submittedAt, a.name, a.age, a.phone, a.occupation, a.address, a.status]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ssgb_life_membership_applications.csv';
+      link.click();
+      URL.revokeObjectURL(url);
     }
   </script>
 </body>
