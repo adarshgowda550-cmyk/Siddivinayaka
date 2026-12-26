@@ -923,15 +923,14 @@
         </p>
       </div>
 
-      <!-- Masika (Monthly) Festivals 2027 - Karnataka -->
+      <!-- Complete Masika (Monthly) Hindu Calendar 2027 - Karnataka -->
       <div class="bg-white rounded-2xl shadow-md gold-border overflow-hidden">
-        <div class="bg-maroon text-ivory px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div class="text-center sm:text-left">
-            <h3 class="text-xl font-serif font-bold text-gold-light">Masika Festivals 2027 (Karnataka)</h3>
-            <p class="font-kannada text-xs text-ivory/90">2027 ರ ಮಾಸಿಕ ಹಬ್ಬಗಳು ಮತ್ತು ವಿಶೇಷ ದಿನಗಳು</p>
+        <div class="bg-maroon text-ivory px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+          <div class="text-center lg:text-left">
+            <h3 class="text-xl font-serif font-bold text-gold-light">Complete Hindu Festival Calendar 2027 (Karnataka)</h3>
+            <p class="font-kannada text-xs text-ivory/90">2027 ರ ಸಂಪೂರ್ಣ ಮಾಸಿಕ ಹಬ್ಬಗಳು, ಏಕಾದಶಿ, ಪ್ರದೋಷ, ಸಂಕಷ್ಟಿ, ಹುಣ್ಣಿಮೆ, ಅಮಾವಾಸ್ಯೆ ಮತ್ತು ವಿಶೇಷ ದಿನಗಳು</p>
           </div>
-          <div class="flex items-center gap-2">
-            <label for="masikaMonthFilter" class="text-xs text-gold-light font-semibold">Month:</label>
+          <div class="flex flex-wrap items-center justify-center gap-2">
             <select
               id="masikaMonthFilter"
               onchange="renderMasikaFestivals()"
@@ -951,17 +950,42 @@
               <option value="November">November</option>
               <option value="December">December</option>
             </select>
+            <select
+              id="masikaCatFilter"
+              onchange="renderMasikaFestivals()"
+              class="bg-maroon-dark text-ivory border border-gold/60 rounded-lg px-3 py-1.5 text-xs focus:outline-none"
+            >
+              <option value="All">All Observances</option>
+              <option value="Major Festival">Major Festivals</option>
+              <option value="Ekadashi">Ekadashi (ಏಕಾದಶಿ)</option>
+              <option value="Pradosha">Pradosha (ಪ್ರದೋಷ)</option>
+              <option value="Sankashti">Sankashti (ಸಂಕಷ್ಟಿ)</option>
+              <option value="Pournami">Pournami (ಹುಣ್ಣಿಮೆ)</option>
+              <option value="Amavasya">Amavasya (ಅಮಾವಾಸ್ಯೆ)</option>
+              <option value="Vrata / Jayanti">Vrata / Jayanti</option>
+            </select>
+            <input
+              type="text"
+              id="masikaSearch"
+              oninput="renderMasikaFestivals()"
+              placeholder="Search festival..."
+              class="bg-maroon-dark text-ivory placeholder-ivory/60 border border-gold/60 rounded-lg px-3 py-1.5 text-xs w-40 focus:outline-none"
+            />
           </div>
         </div>
-        <div class="overflow-x-auto">
+        <div class="bg-ivory/60 px-6 py-2 border-b border-gold/30 flex items-center justify-between text-xs text-gray-600">
+          <span id="masikaCountLabel">Showing observances</span>
+          <span>Amanta Lunar Month System &bull; Bengaluru (IST)</span>
+        </div>
+        <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-ivory border-b border-gold/60 text-maroon">
-                <th class="py-3 px-4 font-semibold whitespace-nowrap">Month</th>
+            <thead class="sticky top-0 z-10 bg-ivory border-b border-gold/60 text-maroon shadow-sm">
+              <tr>
                 <th class="py-3 px-4 font-semibold whitespace-nowrap">Date</th>
-                <th class="py-3 px-4 font-semibold">Festival / Vrata</th>
-                <th class="py-3 px-4 font-semibold font-kannada">ಹಬ್ಬ / ವ್ರತ</th>
-                <th class="py-3 px-4 font-semibold">Kannada Masa (Amanta)</th>
+                <th class="py-3 px-4 font-semibold">Festival / Vrata (English &amp; Kannada)</th>
+                <th class="py-3 px-4 font-semibold whitespace-nowrap">Category</th>
+                <th class="py-3 px-4 font-semibold whitespace-nowrap">Masa / Paksha / Tithi</th>
+                <th class="py-3 px-4 font-semibold">Details / Significance</th>
               </tr>
             </thead>
             <tbody id="masikaFestivalsBody" class="divide-y divide-gold/20 text-gray-800"></tbody>
@@ -1388,49 +1412,192 @@
     }
 
     const masikaFestivals2027 = [
-      { month: 'January', date: '15 Jan 2027', en: 'Makara Sankranti', kn: 'ಮಕರ ಸಂಕ್ರಾಂತಿ', masa: 'Pausha' },
-      { month: 'January', date: '26 Jan 2027', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', masa: 'Magha' },
-      { month: 'February', date: '11 Feb 2027', en: 'Ratha Saptami', kn: 'ರಥ ಸಪ್ತಮಿ', masa: 'Magha' },
-      { month: 'February', date: '20 Feb 2027', en: 'Magha Pournami', kn: 'ಮಾಘ ಹುಣ್ಣಿಮೆ', masa: 'Magha' },
-      { month: 'March', date: '06 Mar 2027', en: 'Maha Shivaratri', kn: 'ಮಹಾ ಶಿವರಾತ್ರಿ', masa: 'Phalguna' },
-      { month: 'March', date: '22 Mar 2027', en: 'Holi / Phalguna Pournami', kn: 'ಹೋಳಿ ಹುಣ್ಣಿಮೆ', masa: 'Phalguna' },
-      { month: 'April', date: '07 Apr 2027', en: 'Ugadi (Kannada New Year)', kn: 'ಯುಗಾದಿ ಹಬ್ಬ', masa: 'Chaitra' },
-      { month: 'April', date: '15 Apr 2027', en: 'Sri Rama Navami', kn: 'ಶ್ರೀ ರಾಮ ನವಮಿ', masa: 'Chaitra' },
-      { month: 'April', date: '20 Apr 2027', en: 'Hanuman Jayanti', kn: 'ಹನುಮಾನ್ ಜಯಂತಿ', masa: 'Chaitra' },
-      { month: 'May', date: '09 May 2027', en: 'Basava Jayanthi / Akshaya Tritiya', kn: 'ಬಸವ ಜಯಂತಿ / ಅಕ್ಷಯ ತೃತೀಯ', masa: 'Vaishakha' },
-      { month: 'May', date: '20 May 2027', en: 'Narasimha Jayanti', kn: 'ನರಸಿಂಹ ಜಯಂತಿ', masa: 'Vaishakha' },
-      { month: 'June', date: '19 Jun 2027', en: 'Vat Savitri / Jyeshtha Pournami', kn: 'ಜ್ಯೇಷ್ಠ ಹುಣ್ಣಿಮೆ', masa: 'Jyeshtha' },
-      { month: 'July', date: '15 Jul 2027', en: 'Ashadha Ekadashi (Shayani)', kn: 'ಆಷಾಢ ಏಕಾದಶಿ', masa: 'Ashadha' },
-      { month: 'July', date: '19 Jul 2027', en: 'Guru Purnima', kn: 'ಗುರು ಪೂರ್ಣಿಮಾ', masa: 'Ashadha' },
-      { month: 'August', date: '07 Aug 2027', en: 'Naga Panchami', kn: 'ನಾಗ ಪಂಚಮಿ', masa: 'Shravana' },
-      { month: 'August', date: '13 Aug 2027', en: 'Varamahalakshmi Vrata', kn: 'ವರಮಹಾಲಕ್ಷ್ಮಿ ವ್ರತ', masa: 'Shravana' },
-      { month: 'August', date: '17 Aug 2027', en: 'Raksha Bandhan / Upakarma', kn: 'ರಕ್ಷಾ ಬಂಧನ / ಉಪಾಕರ್ಮ', masa: 'Shravana' },
-      { month: 'August', date: '25 Aug 2027', en: 'Sri Krishna Janmashtami', kn: 'ಶ್ರೀ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ', masa: 'Shravana' },
-      { month: 'September', date: '03 Sep 2027', en: 'Swarna Gowri Vratha', kn: 'ಸ್ವರ್ಣ ಗೌರಿ ವ್ರತ', masa: 'Bhadrapada' },
-      { month: 'September', date: '04 Sep 2027', en: 'Ganesha Chaturthi (Flagship)', kn: 'ಗಣೇಶ ಚತುರ್ಥಿ', masa: 'Bhadrapada' },
-      { month: 'September', date: '30 Sep 2027', en: 'Mahalaya Amavasya', kn: 'ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ', masa: 'Bhadrapada' },
-      { month: 'October', date: '01 Oct 2027', en: 'Navaratri Begins', kn: 'ನವರಾತ್ರಿ ಆರಂಭ', masa: 'Ashwayuja' },
-      { month: 'October', date: '09 Oct 2027', en: 'Ayudha Pooja', kn: 'ಆಯುಧ ಪೂಜೆ', masa: 'Ashwayuja' },
-      { month: 'October', date: '10 Oct 2027', en: 'Vijayadashami (Dasara)', kn: 'ವಿಜಯದಶಮಿ / ದಸರಾ', masa: 'Ashwayuja' },
-      { month: 'October', date: '29 Oct 2027', en: 'Naraka Chaturdashi / Deepavali', kn: 'ದೀಪಾವಳಿ ಹಬ್ಬ', masa: 'Ashwayuja' },
-      { month: 'November', date: '01 Nov 2027', en: 'Bali Padyami & Kannada Rajyotsava', kn: 'ಬಲಿಪಾಡ್ಯಮಿ ಮತ್ತು ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ', masa: 'Kartika' },
-      { month: 'November', date: '14 Nov 2027', en: 'Kartika Pournami', kn: 'ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ', masa: 'Kartika' },
-      { month: 'December', date: '09 Dec 2027', en: 'Vaikuntha Ekadashi', kn: 'ವೈಕುಂಠ ಏಕಾದಶಿ', masa: 'Margashira' },
-      { month: 'December', date: '13 Dec 2027', en: 'Datta Jayanti', kn: 'ದತ್ತ ಜಯಂತಿ', masa: 'Margashira' }
+      // January 2027
+      { month: 'January', date: '03 Jan 2027', day: 'Sun', en: 'Saphala / Pausha Krishna Ekadashi', kn: 'ಪುಷ್ಯ ಕೃಷ್ಣ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Pausha • Krishna • Ekadashi', details: 'Fasting dedicated to Lord Vishnu; Parana next morning after sunrise.' },
+      { month: 'January', date: '05 Jan 2027', day: 'Tue', en: 'Bhauma Pradosha Vrata', kn: 'ಭೌಮ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Pausha • Krishna • Trayodashi', details: 'Evening Shiva puja during Pradosha Kalam (sunset).' },
+      { month: 'January', date: '06 Jan 2027', day: 'Wed', en: 'Masa Shivaratri', kn: 'ಮಾಸ ಶಿವರಾತ್ರಿ', cat: 'Vrata / Jayanti', masa: 'Pausha • Krishna • Chaturdashi', details: 'Monthly Shiva worship during Nishita Kalam.' },
+      { month: 'January', date: '07 Jan 2027', day: 'Thu', en: 'Pausha Amavasya', kn: 'ಪುಷ್ಯ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Pausha • Krishna • Amavasya', details: 'Pitru tarpana & sacred bath day.' },
+      { month: 'January', date: '15 Jan 2027', day: 'Fri', en: 'Makara Sankranti (Uttarayana)', kn: 'ಮಕರ ಸಂಕ್ರಾಂತಿ', cat: 'Major Festival', masa: 'Pausha • Shukla • Saptami', details: 'Sun enters Makara (Capricorn). Ellu-Bella exchange & harvest celebration.' },
+      { month: 'January', date: '18 Jan 2027', day: 'Mon', en: 'Putrada Ekadashi', kn: 'ಪುತ್ರದಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Pausha • Shukla • Ekadashi', details: 'Auspicious Vishnu vrata for family wellbeing and progeny.' },
+      { month: 'January', date: '20 Jan 2027', day: 'Wed', en: 'Budha Pradosha Vrata', kn: 'ಬುಧ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Pausha • Shukla • Trayodashi', details: 'Evening abhisheka to Lord Shiva.' },
+      { month: 'January', date: '22 Jan 2027', day: 'Fri', en: 'Pausha Pournami', kn: 'ಪುಷ್ಯ ಹುಣ್ಣಿಮೆ', cat: 'Pournami', masa: 'Pausha • Shukla • Pournami', details: 'Full moon; Satyanarayana Puja & Banada Hunnime in Karnataka.' },
+      { month: 'January', date: '26 Jan 2027', day: 'Tue', en: 'Sankashti Chaturthi (Angaraki)', kn: 'ಅಂಗಾರಕಿ ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Magha • Krishna • Chaturthi', details: 'Highly auspicious Ganesha vrata falling on Tuesday; moonrise puja.' },
+
+      // February 2027
+      { month: 'February', date: '02 Feb 2027', day: 'Tue', en: 'Shattila Ekadashi', kn: 'ಷಟ್ತಿಲಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Magha • Krishna • Ekadashi', details: 'Sixfold offering & charity of sesame (til) to Lord Vishnu.' },
+      { month: 'February', date: '04 Feb 2027', day: 'Thu', en: 'Guru Pradosha Vrata', kn: 'ಗುರು ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Magha • Krishna • Trayodashi', details: 'Evening Shiva puja for wisdom and grace.' },
+      { month: 'February', date: '06 Feb 2027', day: 'Sat', en: 'Magha Amavasya (Mauni)', kn: 'ಮಾಘ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Magha • Krishna • Amavasya', details: 'Day of silence (mauna), pitru tarpana, and charity.' },
+      { month: 'February', date: '11 Feb 2027', day: 'Thu', en: 'Ratha Saptami', kn: 'ರಥ ಸಪ್ತಮಿ', cat: 'Major Festival', masa: 'Magha • Shukla • Saptami', details: 'Solar festival marking Surya Narayana turning north; sunrise bath.' },
+      { month: 'February', date: '17 Feb 2027', day: 'Wed', en: 'Jaya / Bhishma Ekadashi', kn: 'ಜಯ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Magha • Shukla • Ekadashi', details: 'Magha Shukla Ekadashi vrata dedicated to Lord Vishnu.' },
+      { month: 'February', date: '18 Feb 2027', day: 'Thu', en: 'Bhishma Dwadashi', kn: 'ಭೀಷ್ಮ ದ್ವಾದಶಿ', cat: 'Vrata / Jayanti', masa: 'Magha • Shukla • Dwadashi', details: 'Remembering Bhishma Pitamaha; Vishnu sahasranama recitation.' },
+      { month: 'February', date: '19 Feb 2027', day: 'Fri', en: 'Shukra Pradosha Vrata', kn: 'ಶುಕ್ರ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Magha • Shukla • Trayodashi', details: 'Evening Shiva-Parvati puja.' },
+      { month: 'February', date: '20 Feb 2027', day: 'Sat', en: 'Magha Pournami (Bharat Hunnime)', kn: 'ಮಾಘ ಹುಣ್ಣಿಮೆ', cat: 'Pournami', masa: 'Magha • Shukla • Pournami', details: 'Sacred Magha snana conclusion & Satyanarayana Puja.' },
+      { month: 'February', date: '24 Feb 2027', day: 'Wed', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Phalguna • Krishna • Chaturthi', details: 'Monthly Ganesha fasting concluding after moonrise darshan.' },
+
+      // March 2027
+      { month: 'March', date: '03 Mar 2027', day: 'Wed', en: 'Vijaya Ekadashi', kn: 'ವಿಜಯ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Phalguna • Krishna • Ekadashi', details: 'Observed for overcoming obstacles; Lord Rama worshipped this day.' },
+      { month: 'March', date: '05 Mar 2027', day: 'Fri', en: 'Shukra Pradosha Vrata', kn: 'ಶುಕ್ರ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Phalguna • Krishna • Trayodashi', details: 'Pradosha puja on the eve of Maha Shivaratri.' },
+      { month: 'March', date: '06 Mar 2027', day: 'Sat', en: 'Maha Shivaratri', kn: 'ಮಹಾ ಶಿವರಾತ್ರಿ', cat: 'Major Festival', masa: 'Phalguna • Krishna • Chaturdashi', details: 'All-night jagarane, four-yama Rudrabhisheka & Bilva leaf offering.' },
+      { month: 'March', date: '08 Mar 2027', day: 'Mon', en: 'Phalguna Amavasya (Somavati)', kn: 'ಸೋಮವತಿ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Phalguna • Krishna • Amavasya', details: 'Auspicious Amavasya on Monday; Ashvattha (peepal) pradakshina.' },
+      { month: 'March', date: '18 Mar 2027', day: 'Thu', en: 'Amalaki Ekadashi', kn: 'ಆಮಲಕಿ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Phalguna • Shukla • Ekadashi', details: 'Worship of Lord Vishnu & Amla (Indian gooseberry) tree.' },
+      { month: 'March', date: '20 Mar 2027', day: 'Sat', en: 'Shani Pradosha Vrata', kn: 'ಶನಿ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Phalguna • Shukla • Trayodashi', details: 'Shani Pradosha Shiva puja in the evening.' },
+      { month: 'March', date: '22 Mar 2027', day: 'Mon', en: 'Holi / Phalguna Pournami', kn: 'ಹೋಳಿ ಹುಣ್ಣಿಮೆ (ಕಾಮದಹನ)', cat: 'Major Festival', masa: 'Phalguna • Shukla • Pournami', details: 'Kamadahana / Holika Dahan & festival of colors.' },
+      { month: 'March', date: '26 Mar 2027', day: 'Fri', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Chaitra • Krishna • Chaturthi', details: 'Evening Ganesha puja and moonrise arghya.' },
+
+      // April 2027
+      { month: 'April', date: '02 Apr 2027', day: 'Fri', en: 'Papamochani Ekadashi', kn: 'ಪಾಪಮೋಚನಿ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Chaitra • Krishna • Ekadashi', details: 'Fasting for purification and devotion to Sri Maha Vishnu.' },
+      { month: 'April', date: '04 Apr 2027', day: 'Sun', en: 'Ravi Pradosha Vrata', kn: 'ರವಿ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Chaitra • Krishna • Trayodashi', details: 'Evening Shiva worship for health and vitality.' },
+      { month: 'April', date: '06 Apr 2027', day: 'Tue', en: 'Chaitra Amavasya (Yugadi Eve)', kn: 'ಚೈತ್ರ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Phalguna • Krishna • Amavasya', details: 'Final day of the Amanta lunar year.' },
+      { month: 'April', date: '07 Apr 2027', day: 'Wed', en: 'Ugadi (Kannada New Year)', kn: 'ಯುಗಾದಿ ಹಬ್ಬ', cat: 'Major Festival', masa: 'Chaitra • Shukla • Prathama', details: 'Beginning of new lunar year; Bevu-Bella, oil bath & Panchanga Shravana.' },
+      { month: 'April', date: '15 Apr 2027', day: 'Thu', en: 'Sri Rama Navami', kn: 'ಶ್ರೀ ರಾಮ ನವಮಿ', cat: 'Major Festival', masa: 'Chaitra • Shukla • Navami', details: 'Birth anniversary of Lord Rama; Panaka, Kosambari & Ramayana parayana.' },
+      { month: 'April', date: '17 Apr 2027', day: 'Sat', en: 'Kamada Ekadashi', kn: 'ಕಾಮದಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Chaitra • Shukla • Ekadashi', details: 'First Ekadashi of the new lunar year.' },
+      { month: 'April', date: '19 Apr 2027', day: 'Mon', en: 'Soma Pradosha Vrata', kn: 'ಸೋಮ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Chaitra • Shukla • Trayodashi', details: 'Auspicious Monday evening Shiva puja.' },
+      { month: 'April', date: '20 Apr 2027', day: 'Tue', en: 'Hanuman Jayanti / Chaitra Pournami', kn: 'ಹನುಮಾನ್ ಜಯಂತಿ / ಚೈತ್ರ ಹುಣ್ಣಿಮೆ', cat: 'Pournami', masa: 'Chaitra • Shukla • Pournami', details: 'Celebration of Lord Hanuman with Hanuman Chalisa & sundarkanda.' },
+      { month: 'April', date: '24 Apr 2027', day: 'Sat', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Vaishakha • Krishna • Chaturthi', details: 'Monthly Ganesha vrata concluding at moonrise.' },
+
+      // May 2027
+      { month: 'May', date: '02 May 2027', day: 'Sun', en: 'Varuthini Ekadashi', kn: 'ವರೂಥಿನಿ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Vaishakha • Krishna • Ekadashi', details: 'Vishnu fasting during Vaishakha Krishna Paksha.' },
+      { month: 'May', date: '03 May 2027', day: 'Mon', en: 'Soma Pradosha Vrata', kn: 'ಸೋಮ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Vaishakha • Krishna • Trayodashi', details: 'Evening Rudrabhisheka on Monday.' },
+      { month: 'May', date: '05 May 2027', day: 'Wed', en: 'Vaishakha Amavasya', kn: 'ವೈಶಾಖ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Vaishakha • Krishna • Amavasya', details: 'Pitru tarpana & charity of water/annadana.' },
+      { month: 'May', date: '09 May 2027', day: 'Sun', en: 'Basava Jayanthi & Akshaya Tritiya', kn: 'ಬಸವ ಜಯಂತಿ / ಅಕ್ಷಯ ತೃತೀಯ', cat: 'Major Festival', masa: 'Vaishakha • Shukla • Tritiya', details: 'Birth anniversary of Jagajyothi Basaveshwara & auspicious Akshaya Tritiya.' },
+      { month: 'May', date: '11 May 2027', day: 'Tue', en: 'Sri Shankara Jayanti', kn: 'ಶ್ರೀ ಶಂಕರ ಜಯಂತಿ', cat: 'Vrata / Jayanti', masa: 'Vaishakha • Shukla • Panchami', details: 'Jayanti of Adi Shankaracharya.' },
+      { month: 'May', date: '16 May 2027', day: 'Sun', en: 'Mohini Ekadashi', kn: 'ಮೋಹಿನಿ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Vaishakha • Shukla • Ekadashi', details: 'Vishnu worship on Vaishakha Shukla Ekadashi.' },
+      { month: 'May', date: '18 May 2027', day: 'Tue', en: 'Bhauma Pradosha Vrata', kn: 'ಭೌಮ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Vaishakha • Shukla • Trayodashi', details: 'Evening Shiva puja.' },
+      { month: 'May', date: '20 May 2027', day: 'Thu', en: 'Narasimha Jayanti & Buddha Purnima', kn: 'ನರಸಿಂಹ ಜಯಂತಿ / ವೈಶಾಖ ಹುಣ್ಣಿಮೆ', cat: 'Pournami', masa: 'Vaishakha • Shukla • Pournami', details: 'Appearance day of Sri Lakshmi Narasimha & Vaishakha Pournami.' },
+      { month: 'May', date: '24 May 2027', day: 'Mon', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Jyeshtha • Krishna • Chaturthi', details: 'Ganesha vrata & evening moonrise puja.' },
+
+      // June 2027
+      { month: 'June', date: '01 Jun 2027', day: 'Tue', en: 'Apara Ekadashi', kn: 'ಅಪರಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Jyeshtha • Krishna • Ekadashi', details: 'Dedicated to Lord Trivikrama (Vishnu).' },
+      { month: 'June', date: '02 Jun 2027', day: 'Wed', en: 'Budha Pradosha Vrata', kn: 'ಬುಧ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Jyeshtha • Krishna • Trayodashi', details: 'Evening Shiva worship.' },
+      { month: 'June', date: '04 Jun 2027', day: 'Fri', en: 'Jyeshtha Amavasya (Shani Jayanti)', kn: 'ಜ್ಯೇಷ್ಠ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Jyeshtha • Krishna • Amavasya', details: 'Vat Savitri (Amavasya tradition) & Shani Jayanti.' },
+      { month: 'June', date: '15 Jun 2027', day: 'Tue', en: 'Nirjala Ekadashi', kn: 'ನಿರ್ಜಲ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Jyeshtha • Shukla • Ekadashi', details: 'Most austere Ekadashi fast (also known as Bhimseni Ekadashi).' },
+      { month: 'June', date: '17 Jun 2027', day: 'Thu', en: 'Guru Pradosha Vrata', kn: 'ಗುರು ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Jyeshtha • Shukla • Trayodashi', details: 'Evening Shiva abhisheka.' },
+      { month: 'June', date: '19 Jun 2027', day: 'Sat', en: 'Jyeshtha Pournami (Vat Savitri)', kn: 'ಜ್ಯೇಷ್ಠ ಹುಣ್ಣಿಮೆ (ವಟ ಸಾವಿತ್ರಿ)', cat: 'Pournami', masa: 'Jyeshtha • Shukla • Pournami', details: 'Banyan tree puja & full moon Satyanarayana Puja.' },
+      { month: 'June', date: '23 Jun 2027', day: 'Wed', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Ashadha • Krishna • Chaturthi', details: 'Monthly Ganesha vrata.' },
+
+      // July 2027
+      { month: 'July', date: '01 Jul 2027', day: 'Thu', en: 'Yogini Ekadashi', kn: 'ಯೋಗಿನಿ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Ashadha • Krishna • Ekadashi', details: 'Ashadha Krishna Ekadashi fasting.' },
+      { month: 'July', date: '02 Jul 2027', day: 'Fri', en: 'Shukra Pradosha Vrata', kn: 'ಶುಕ್ರ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Ashadha • Krishna • Trayodashi', details: 'Evening Shiva puja.' },
+      { month: 'July', date: '04 Jul 2027', day: 'Sun', en: 'Ashadha Amavasya (Bhimana Amavasya)', kn: 'ಆಷಾಢ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Ashadha • Krishna • Amavasya', details: 'Known as Jyotir Bhimana Amavasya in Karnataka; Shiva-Parvati puja.' },
+      { month: 'July', date: '15 Jul 2027', day: 'Thu', en: 'Ashadha (Devshayani) Ekadashi', kn: 'ಆಷಾಢ (ಶಯನಿ) ಏಕಾದಶಿ', cat: 'Major Festival', masa: 'Ashadha • Shukla • Ekadashi', details: 'Start of Chaturmasya vrata; Tapta Mudradharana in Madhva tradition.' },
+      { month: 'July', date: '16 Jul 2027', day: 'Fri', en: 'Shukra Pradosha Vrata', kn: 'ಶುಕ್ರ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Ashadha • Shukla • Trayodashi', details: 'Evening Shiva worship.' },
+      { month: 'July', date: '19 Jul 2027', day: 'Mon', en: 'Guru Purnima (Vyasa Purnima)', kn: 'ಗುರು ಪೂರ್ಣಿಮಾ (ವ್ಯಾಸ ಹುಣ್ಣಿಮೆ)', cat: 'Pournami', masa: 'Ashadha • Shukla • Pournami', details: 'Honoring spiritual gurus & Vedavyasa Jayanti.' },
+      { month: 'July', date: '22 Jul 2027', day: 'Thu', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Shravana • Krishna • Chaturthi', details: 'Monthly Ganesha fasting.' },
+      { month: 'July', date: '30 Jul 2027', day: 'Fri', en: 'Kamika Ekadashi', kn: 'ಕಾಮಿಕಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Ashadha • Krishna • Ekadashi', details: 'Vishnu puja with Tulasi leaves.' },
+
+      // August 2027
+      { month: 'August', date: '01 Aug 2027', day: 'Sun', en: 'Ravi Pradosha Vrata', kn: 'ರವಿ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Ashadha • Krishna • Trayodashi', details: 'Evening Shiva puja.' },
+      { month: 'August', date: '02 Aug 2027', day: 'Mon', en: 'Shravana Start / Amavasya', kn: 'ಆಷಾಢ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Ashadha • Krishna • Amavasya', details: 'Conclusion of Ashadha; start of sacred Shravana masa next day.' },
+      { month: 'August', date: '07 Aug 2027', day: 'Sat', en: 'Naga Panchami', kn: 'ನಾಗ ಪಂಚಮಿ', cat: 'Major Festival', masa: 'Shravana • Shukla • Panchami', details: 'Worship of Nagadevate with milk, turmeric & sweets.' },
+      { month: 'August', date: '13 Aug 2027', day: 'Fri', en: 'Varamahalakshmi Vrata', kn: 'ವರಮಹಾಲಕ್ಷ್ಮಿ ವ್ರತ', cat: 'Major Festival', masa: 'Shravana • Shukla • Ekadashi', details: 'Major Karnataka festival worshipping Goddess Lakshmi (2nd Friday of Shravana).' },
+      { month: 'August', date: '14 Aug 2027', day: 'Sat', en: 'Shravana Putrada Ekadashi', kn: 'ಪುತ್ರದಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Shravana • Shukla • Ekadashi', details: 'Auspicious Shravana Vishnu fasting.' },
+      { month: 'August', date: '15 Aug 2027', day: 'Sun', en: 'Shravana Pradosha Vrata', kn: 'ಶ್ರಾವಣ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Shravana • Shukla • Trayodashi', details: 'Evening Shiva worship during Shravana.' },
+      { month: 'August', date: '17 Aug 2027', day: 'Tue', en: 'Raksha Bandhan / Upakarma', kn: 'ರಕ್ಷಾ ಬಂಧನ / ಉಪಾಕರ್ಮ', cat: 'Pournami', masa: 'Shravana • Shukla • Pournami', details: 'Shravana Pournami, Yagnopavita renewal & sibling festival.' },
+      { month: 'August', date: '21 Aug 2027', day: 'Sat', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Shravana • Krishna • Chaturthi', details: 'Ganesha vrata concluding at moonrise.' },
+      { month: 'August', date: '25 Aug 2027', day: 'Wed', en: 'Sri Krishna Janmashtami', kn: 'ಶ್ರೀ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ', cat: 'Major Festival', masa: 'Shravana • Krishna • Ashtami', details: 'Midnight puja celebrating Lord Krishna; chakkuli, kodubale & butter offerings.' },
+      { month: 'August', date: '28 Aug 2027', day: 'Sat', en: 'Aja Ekadashi', kn: 'ಅಜಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Shravana • Krishna • Ekadashi', details: 'Vishnu fasting during Shravana Krishna Paksha.' },
+      { month: 'August', date: '30 Aug 2027', day: 'Mon', en: 'Soma Pradosha Vrata', kn: 'ಸೋಮ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Shravana • Krishna • Trayodashi', details: 'Sacred Shravana Monday evening Shiva puja.' },
+      { month: 'August', date: '31 Aug 2027', day: 'Tue', en: 'Shravana Amavasya', kn: 'ಶ್ರಾವಣ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Shravana • Krishna • Amavasya', details: 'Final day of Shravana masa.' },
+
+      // September 2027
+      { month: 'September', date: '03 Sep 2027', day: 'Fri', en: 'Swarna Gowri Vratha', kn: 'ಸ್ವರ್ಣ ಗೌರಿ ವ್ರತ', cat: 'Major Festival', masa: 'Bhadrapada • Shukla • Tritiya', details: 'Worship of Goddess Gowri for marital harmony & prosperity (Bagina offering).' },
+      { month: 'September', date: '04 Sep 2027', day: 'Sat', en: 'Ganesha Chaturthi (Flagship)', kn: 'ಗಣೇಶ ಚತುರ್ಥಿ', cat: 'Major Festival', masa: 'Bhadrapada • Shukla • Chaturthi', details: 'Annual flagship festival of SSGB! Madhyahna Puja Muhurat: 11:05 AM – 12:25 PM.' },
+      { month: 'September', date: '12 Sep 2027', day: 'Sun', en: 'Parivartini Ekadashi', kn: 'ಪರಿವರ್ತಿನಿ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Bhadrapada • Shukla • Ekadashi', details: 'Also Vamana Jayanti / Parsva Ekadashi.' },
+      { month: 'September', date: '14 Sep 2027', day: 'Tue', en: 'Bhauma Pradosha Vrata', kn: 'ಭೌಮ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Bhadrapada • Shukla • Trayodashi', details: 'Evening Shiva puja.' },
+      { month: 'September', date: '16 Sep 2027', day: 'Thu', en: 'Bhadrapada Pournami (Pitru Paksha Eve)', kn: 'ಭಾದ್ರಪದ ಹುಣ್ಣಿಮೆ', cat: 'Pournami', masa: 'Bhadrapada • Shukla • Pournami', details: 'Full moon; Mahalaya Pitru Paksha starts next day.' },
+      { month: 'September', date: '19 Sep 2027', day: 'Sun', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Bhadrapada • Krishna • Chaturthi', details: 'Ganesha vrata during Pitru Paksha.' },
+      { month: 'September', date: '26 Sep 2027', day: 'Sun', en: 'Indira Ekadashi', kn: 'ಇಂದಿರಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Bhadrapada • Krishna • Ekadashi', details: 'Observed during Pitru Paksha for peace of ancestors.' },
+      { month: 'September', date: '28 Sep 2027', day: 'Tue', en: 'Bhauma Pradosha Vrata', kn: 'ಭೌಮ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Bhadrapada • Krishna • Trayodashi', details: 'Evening Shiva worship.' },
+      { month: 'September', date: '30 Sep 2027', day: 'Thu', en: 'Mahalaya Amavasya', kn: 'ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Bhadrapada • Krishna • Amavasya', details: 'Sarvapitru Amavasya concluding Pitru Paksha; ancestors honored.' },
+
+      // October 2027
+      { month: 'October', date: '01 Oct 2027', day: 'Fri', en: 'Navaratri Begins (Ghatasthapana)', kn: 'ನವರಾತ್ರಿ ಆರಂಭ (ಘಟಸ್ಥಾಪನೆ)', cat: 'Major Festival', masa: 'Ashwayuja • Shukla • Prathama', details: 'Start of nine nights of Devi worship (Mysuru Dasara season).' },
+      { month: 'October', date: '09 Oct 2027', day: 'Sat', en: 'Ayudha Pooja (Maha Navami)', kn: 'ಆಯುಧ ಪೂಜೆ / ಮಹಾ ನವಮಿ', cat: 'Major Festival', masa: 'Ashwayuja • Shukla • Navami', details: 'Worship of tools, vehicles, books & Goddess Saraswati/Durga.' },
+      { month: 'October', date: '10 Oct 2027', day: 'Sun', en: 'Vijayadashami (Dasara)', kn: 'ವಿಜಯದಶಮಿ / ದಸರಾ', cat: 'Major Festival', masa: 'Ashwayuja • Shukla • Dashami', details: 'Victory of good over evil; Shami (Banni) leaf exchange & Vidyarambha.' },
+      { month: 'October', date: '12 Oct 2027', day: 'Tue', en: 'Papankusha Ekadashi', kn: 'ಪಾಪಾಂಕುಶಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Ashwayuja • Shukla • Ekadashi', details: 'Vishnu fasting after Vijayadashami.' },
+      { month: 'October', date: '14 Oct 2027', day: 'Thu', en: 'Guru Pradosha Vrata', kn: 'ಗುರು ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Ashwayuja • Shukla • Trayodashi', details: 'Evening Shiva puja.' },
+      { month: 'October', date: '15 Oct 2027', day: 'Fri', en: 'Sharad / Kojagari Pournami', kn: 'ಶರದ್ ಹುಣ್ಣಿಮೆ (ಕೋಜಾಗರಿ)', cat: 'Pournami', masa: 'Ashwayuja • Shukla • Pournami', details: 'Full moon Goddess Lakshmi puja & sweet milk offering.' },
+      { month: 'October', date: '19 Oct 2027', day: 'Tue', en: 'Sankashti Chaturthi (Karwa)', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Ashwayuja • Krishna • Chaturthi', details: 'Ganesha vrata & moonrise puja.' },
+      { month: 'October', date: '26 Oct 2027', day: 'Tue', en: 'Rama Ekadashi', kn: 'ರಮಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Ashwayuja • Krishna • Ekadashi', details: 'Sacred Ekadashi preceding Deepavali.' },
+      { month: 'October', date: '28 Oct 2027', day: 'Thu', en: 'Dhanteras / Guru Pradosha', kn: 'ಧನತ್ರಯೋದಶಿ / ಪ್ರದೋಷ', cat: 'Pradosha', masa: 'Ashwayuja • Krishna • Trayodashi', details: 'Yama Deepam, Dhanvantari & Lakshmi puja.' },
+      { month: 'October', date: '29 Oct 2027', day: 'Fri', en: 'Naraka Chaturdashi (Deepavali)', kn: 'ನರಕ ಚತುರ್ದಶಿ / ದೀಪಾವಳಿ', cat: 'Major Festival', masa: 'Ashwayuja • Krishna • Chaturdashi', details: 'Abhyanga Snana (oil bath) at dawn & festival of lights.' },
+      { month: 'October', date: '30 Oct 2027', day: 'Sat', en: 'Lakshmi Puja / Amavasya', kn: 'ಲಕ್ಷ್ಮೀ ಪೂಜೆ / ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Ashwayuja • Krishna • Amavasya', details: 'Deepavali Lakshmi Puja during Pradosha/Vrishabha lagna.' },
+
+      // November 2027
+      { month: 'November', date: '01 Nov 2027', day: 'Mon', en: 'Bali Padyami & Kannada Rajyotsava', kn: 'ಬಲಿಪಾಡ್ಯಮಿ ಮತ್ತು ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ', cat: 'Major Festival', masa: 'Kartika • Shukla • Prathama', details: 'Govardhana/Bali puja, start of Kartika masa & Karnataka State Formation Day.' },
+      { month: 'November', date: '10 Nov 2027', day: 'Wed', en: 'Utthana (Prabodhini) Ekadashi', kn: 'ಉತ್ಥಾನ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Kartika • Shukla • Ekadashi', details: 'Marks end of Chaturmasya; Tulasi Vivaha begins next day.' },
+      { month: 'November', date: '11 Nov 2027', day: 'Thu', en: 'Tulasi Vivaha (Utthana Dwadashi)', kn: 'ತುಳಸಿ ವಿವಾಹ (ಉತ್ಥಾನ ದ್ವಾದಶಿ)', cat: 'Vrata / Jayanti', masa: 'Kartika • Shukla • Dwadashi', details: 'Ceremonial wedding of Tulasi Devi with Sri Krishna/Vishnu.' },
+      { month: 'November', date: '12 Nov 2027', day: 'Fri', en: 'Shukra Pradosha Vrata', kn: 'ಶುಕ್ರ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Kartika • Shukla • Trayodashi', details: 'Evening Shiva puja during Kartika masa.' },
+      { month: 'November', date: '14 Nov 2027', day: 'Sun', en: 'Kartika Pournami (Deepotsava)', kn: 'ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ (ದೀಪೋತ್ಸವ)', cat: 'Pournami', masa: 'Kartika • Shukla • Pournami', details: 'Laksha Deepotsava & lighting lamps in Shiva/Vishnu temples.' },
+      { month: 'November', date: '18 Nov 2027', day: 'Thu', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Kartika • Krishna • Chaturthi', details: 'Monthly Ganesha vrata.' },
+      { month: 'November', date: '24 Nov 2027', day: 'Wed', en: 'Utpanna Ekadashi', kn: 'ಉತ್ಪನ್ನ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Kartika • Krishna • Ekadashi', details: 'Origin day of Ekadashi Devi.' },
+      { month: 'November', date: '26 Nov 2027', day: 'Fri', en: 'Shukra Pradosha Vrata', kn: 'ಶುಕ್ರ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Kartika • Krishna • Trayodashi', details: 'Evening Shiva worship.' },
+      { month: 'November', date: '29 Nov 2027', day: 'Mon', en: 'Kartika Amavasya (Somavati)', kn: 'ಕಾರ್ತಿಕ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Kartika • Krishna • Amavasya', details: 'Final day of Kartika masa; lamps offered for ancestors.' },
+
+      // December 2027
+      { month: 'December', date: '09 Dec 2027', day: 'Thu', en: 'Vaikuntha (Mokshada) Ekadashi', kn: 'ವೈಕುಂಠ ಏಕಾದಶಿ', cat: 'Major Festival', masa: 'Margashira • Shukla • Ekadashi', details: 'Gita Jayanti & Vaikuntha Dwara darshan in Vishnu temples.' },
+      { month: 'December', date: '11 Dec 2027', day: 'Sat', en: 'Shani Pradosha Vrata', kn: 'ಶನಿ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Margashira • Shukla • Trayodashi', details: 'Auspicious Saturday evening Shiva puja.' },
+      { month: 'December', date: '13 Dec 2027', day: 'Mon', en: 'Datta Jayanti / Margashira Pournami', kn: 'ದತ್ತ ಜಯಂತಿ / ಮಾರ್ಗಶಿರ ಹುಣ್ಣಿಮೆ', cat: 'Pournami', masa: 'Margashira • Shukla • Pournami', details: 'Birth anniversary of Lord Dattatreya & Hunnime puja.' },
+      { month: 'December', date: '17 Dec 2027', day: 'Fri', en: 'Sankashti Chaturthi', kn: 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ', cat: 'Sankashti', masa: 'Margashira • Krishna • Chaturthi', details: 'Final Sankashti Chaturthi of 2027.' },
+      { month: 'December', date: '24 Dec 2027', day: 'Fri', en: 'Saphala Ekadashi', kn: 'ಸಫಲಾ ಏಕಾದಶಿ', cat: 'Ekadashi', masa: 'Margashira • Krishna • Ekadashi', details: 'Final Ekadashi of 2027 dedicated to Lord Vishnu.' },
+      { month: 'December', date: '26 Dec 2027', day: 'Sun', en: 'Ravi Pradosha Vrata', kn: 'ರವಿ ಪ್ರದೋಷ ವ್ರತ', cat: 'Pradosha', masa: 'Margashira • Krishna • Trayodashi', details: 'Evening Shiva puja.' },
+      { month: 'December', date: '28 Dec 2027', day: 'Tue', en: 'Margashira Amavasya', kn: 'ಮಾರ್ಗಶಿರ ಅಮಾವಾಸ್ಯೆ', cat: 'Amavasya', masa: 'Margashira • Krishna • Amavasya', details: 'Final Amavasya of 2027; pitru tarpana.' }
     ];
 
+    function getCatBadge(cat) {
+      switch (cat) {
+        case 'Major Festival': return 'bg-maroon text-gold-light border-gold';
+        case 'Ekadashi': return 'bg-saffron/15 text-saffron-dark border-saffron/40';
+        case 'Pradosha': return 'bg-purple-50 text-purple-800 border-purple-200';
+        case 'Sankashti': return 'bg-red-50 text-red-800 border-red-200';
+        case 'Pournami': return 'bg-amber-50 text-amber-800 border-amber-300';
+        case 'Amavasya': return 'bg-gray-100 text-gray-800 border-gray-300';
+        default: return 'bg-green-50 text-green-800 border-green-200';
+      }
+    }
+
     function renderMasikaFestivals() {
-      const filter = document.getElementById('masikaMonthFilter').value;
+      const mFilter = document.getElementById('masikaMonthFilter').value;
+      const cFilter = document.getElementById('masikaCatFilter').value;
+      const query = (document.getElementById('masikaSearch').value || '').trim().toLowerCase();
       const tbody = document.getElementById('masikaFestivalsBody');
+      const countEl = document.getElementById('masikaCountLabel');
       if (!tbody) return;
-      const list = filter === 'All' ? masikaFestivals2027 : masikaFestivals2027.filter(f => f.month === filter);
+
+      const list = masikaFestivals2027.filter(f => {
+        if (mFilter !== 'All' && f.month !== mFilter) return false;
+        if (cFilter !== 'All' && f.cat !== cFilter) return false;
+        if (query) {
+          const hay = `${f.en} ${f.kn} ${f.masa} ${f.details} ${f.month} ${f.date}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (countEl) {
+        countEl.innerText = `Showing ${list.length} of ${masikaFestivals2027.length} observances`;
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-gray-500">No festivals match your filter.</td></tr>';
+        return;
+      }
+
       tbody.innerHTML = list.map(f => `
         <tr class="hover:bg-ivory/70">
-          <td class="py-3 px-4 font-semibold text-maroon whitespace-nowrap">${f.month}</td>
-          <td class="py-3 px-4 whitespace-nowrap font-medium">${f.date}</td>
-          <td class="py-3 px-4 font-semibold text-maroon">${f.en}</td>
-          <td class="py-3 px-4 font-kannada text-saffron-dark font-medium">${f.kn}</td>
-          <td class="py-3 px-4 text-gray-600">${f.masa}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <div class="font-bold text-maroon">${f.date}</div>
+            <div class="text-[11px] text-gray-500">${f.day}</div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-maroon">${f.en}</div>
+            <div class="font-kannada text-saffron-dark text-xs font-medium mt-0.5">${f.kn}</div>
+          </td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold border ${getCatBadge(f.cat)}">${f.cat}</span>
+          </td>
+          <td class="py-3 px-4 whitespace-nowrap text-xs text-gray-700">${f.masa}</td>
+          <td class="py-3 px-4 text-xs text-gray-700 max-w-xs">${f.details}</td>
         </tr>
       `).join('');
     }
