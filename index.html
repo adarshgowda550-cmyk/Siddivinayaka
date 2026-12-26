@@ -56,56 +56,6 @@
         }
       }
     }
-
-    // Live Festival Countdown (IST)
-    const festivals = [
-      {
-        name: 'Basava Jayanthi 2027',
-        kannada: 'ಬಸವ ಜಯಂತಿ — ಭಾನುವಾರ, 9 ಮೇ 2027',
-        target: new Date('2027-05-09T09:00:00+05:30').getTime()
-      },
-      {
-        name: 'Ganesha Chaturthi 2027',
-        kannada: 'ಗಣೇಶ ಚತುರ್ಥಿ — ಶನಿವಾರ, 4 ಸೆಪ್ಟೆಂಬರ್ 2027 (Muhurat: 11:05 AM – 12:25 PM)',
-        target: new Date('2027-09-04T11:05:00+05:30').getTime()
-      },
-      {
-        name: 'Kannada Rajyotsava 2027',
-        kannada: 'ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ — ಸೋಮವಾರ, 1 ನವೆಂಬರ್ 2027',
-        target: new Date('2027-11-01T09:00:00+05:30').getTime()
-      }
-    ];
-
-    function updateCountdown() {
-      const now = Date.now();
-      const next = festivals.find(f => f.target > now);
-      const titleEl = document.getElementById('countdownTitle');
-      const subEl = document.getElementById('countdownSubtitle');
-      const statusEl = document.getElementById('countdownStatus');
-
-      if (!next) {
-        if (titleEl) titleEl.innerText = 'Stay Tuned for 2028 Festivals';
-        if (statusEl) statusEl.innerText = 'New schedule will be announced soon.';
-        return;
-      }
-
-      if (titleEl) titleEl.innerText = next.name;
-      if (subEl) subEl.innerText = next.kannada;
-
-      const diff = next.target - now;
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cdDays').innerText = String(days).padStart(2, '0');
-      document.getElementById('cdHours').innerText = String(hours).padStart(2, '0');
-      document.getElementById('cdMins').innerText = String(mins).padStart(2, '0');
-      document.getElementById('cdSecs').innerText = String(secs).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
   </script>
   <style>
     body {
@@ -1017,6 +967,56 @@
         document.getElementById('lightboxModal').classList.add('hidden');
       }
     });
+
+    // Live Festival Countdown (IST)
+    const festivals = [
+      {
+        name: 'Basava Jayanthi 2027',
+        kannada: 'ಬಸವ ಜಯಂತಿ — ಭಾನುವಾರ, 9 ಮೇ 2027',
+        target: new Date('2027-05-09T09:00:00+05:30').getTime()
+      },
+      {
+        name: 'Ganesha Chaturthi 2027',
+        kannada: 'ಗಣೇಶ ಚತುರ್ಥಿ — ಶನಿವಾರ, 4 ಸೆಪ್ಟೆಂಬರ್ 2027 (Muhurat: 11:05 AM – 12:25 PM)',
+        target: new Date('2027-09-04T11:05:00+05:30').getTime()
+      },
+      {
+        name: 'Kannada Rajyotsava 2027',
+        kannada: 'ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ — ಸೋಮವಾರ, 1 ನವೆಂಬರ್ 2027',
+        target: new Date('2027-11-01T09:00:00+05:30').getTime()
+      }
+    ];
+
+    function updateCountdown() {
+      const now = Date.now();
+      const next = festivals.find(f => f.target > now);
+      const titleEl = document.getElementById('countdownTitle');
+      const subEl = document.getElementById('countdownSubtitle');
+      const statusEl = document.getElementById('countdownStatus');
+
+      if (!next) {
+        if (titleEl) titleEl.innerText = 'Stay Tuned for 2028 Festivals';
+        if (statusEl) statusEl.innerText = 'New schedule will be announced soon.';
+        return;
+      }
+
+      if (titleEl) titleEl.innerText = next.name;
+      if (subEl) subEl.innerText = next.kannada;
+
+      const diff = next.target - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').innerText = String(days).padStart(2, '0');
+      document.getElementById('cdHours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').innerText = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').innerText = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
