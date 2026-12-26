@@ -883,16 +883,16 @@
             </a>
           </div>
         </div>
-        <!-- Exact Verified Panchanga Grid (Bengaluru - Saturday, 26 December 2026) -->
+        <!-- Exact Verified / Dynamic Panchanga Grid (Bengaluru IST) -->
         <div class="mt-6 pt-6 border-t border-gold/40">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <span class="inline-block bg-green-100 text-green-800 border border-green-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              <span id="panSourceBadge" class="inline-block bg-green-100 text-green-800 border border-green-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                 ✓ Verified Drik Panchang • Bengaluru (IST)
               </span>
-              <span class="text-xs font-semibold text-maroon ml-2">Amanta Masa: Margashirsha (ಮಾರ್ಗಶಿರ) • Krishna Paksha</span>
+              <span id="panMasaText" class="text-xs font-semibold text-maroon ml-2">Amanta Masa: Margashirsha (ಮಾರ್ಗಶಿರ) • Krishna Paksha</span>
             </div>
-            <span class="text-xs font-bold text-saffron-dark bg-saffron/10 px-3 py-1 rounded-full border border-saffron/30">
+            <span id="panVrataBadge" class="text-xs font-bold text-saffron-dark bg-saffron/10 px-3 py-1 rounded-full border border-saffron/30">
               Vrata: Akhuratha Sankashti Chaturthi
             </span>
           </div>
@@ -901,28 +901,28 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
             <div class="bg-white rounded-xl p-3.5 border border-gold/60 shadow-sm text-center">
               <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Vara / ವಾರ</div>
-              <div class="text-base font-bold text-maroon mt-1">Saturday</div>
-              <div class="font-kannada text-xs text-saffron-dark mt-0.5">ಶನಿವಾರ</div>
+              <div id="panVara" class="text-base font-bold text-maroon mt-1">Saturday</div>
+              <div id="panVaraKn" class="font-kannada text-xs text-saffron-dark mt-0.5">ಶನಿವಾರ</div>
             </div>
             <div class="bg-white rounded-xl p-3.5 border border-gold/60 shadow-sm text-center">
               <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Tithi / ತಿಥಿ</div>
-              <div class="text-sm font-bold text-maroon mt-1">Tritiya <span class="font-normal text-xs text-gray-600">upto 08:04 PM</span></div>
-              <div class="text-xs text-saffron-dark font-medium mt-0.5">then Chaturthi</div>
+              <div id="panTithi" class="text-sm font-bold text-maroon mt-1">Tritiya <span class="font-normal text-xs text-gray-600">upto 08:04 PM</span></div>
+              <div id="panTithiSub" class="text-xs text-saffron-dark font-medium mt-0.5">then Chaturthi</div>
             </div>
             <div class="bg-white rounded-xl p-3.5 border border-gold/60 shadow-sm text-center">
               <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Nakshatra / ನಕ್ಷತ್ರ</div>
-              <div class="text-sm font-bold text-maroon mt-1">Pushya <span class="font-normal text-xs text-gray-600">upto 08:12 PM</span></div>
-              <div class="text-xs text-saffron-dark font-medium mt-0.5">then Ashlesha</div>
+              <div id="panNakshatra" class="text-sm font-bold text-maroon mt-1">Pushya <span class="font-normal text-xs text-gray-600">upto 08:12 PM</span></div>
+              <div id="panNakshatraSub" class="text-xs text-saffron-dark font-medium mt-0.5">then Ashlesha</div>
             </div>
             <div class="bg-white rounded-xl p-3.5 border border-gold/60 shadow-sm text-center">
               <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Yoga / ಯೋಗ</div>
-              <div class="text-sm font-bold text-maroon mt-1">Vaidhriti <span class="font-normal text-xs text-gray-600">upto 12:22 AM*</span></div>
-              <div class="text-xs text-saffron-dark font-medium mt-0.5">then Vishkambha</div>
+              <div id="panYoga" class="text-sm font-bold text-maroon mt-1">Vaidhriti <span class="font-normal text-xs text-gray-600">upto 12:22 AM*</span></div>
+              <div id="panYogaSub" class="text-xs text-saffron-dark font-medium mt-0.5">then Vishkambha</div>
             </div>
             <div class="bg-white rounded-xl p-3.5 border border-gold/60 shadow-sm text-center">
               <div class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Karana / ಕರಣ</div>
-              <div class="text-xs font-bold text-maroon mt-1">Vanija <span class="font-normal text-gray-600">upto 09:42 AM</span></div>
-              <div class="text-[11px] text-saffron-dark font-medium mt-0.5">Vishti upto 08:04 PM &bull; Bava upto 06:34 AM*, then Balava</div>
+              <div id="panKarana" class="text-xs font-bold text-maroon mt-1">Vanija <span class="font-normal text-gray-600">upto 09:42 AM</span></div>
+              <div id="panKaranaSub" class="text-[11px] text-saffron-dark font-medium mt-0.5">Vishti upto 08:04 PM &bull; Bava upto 06:34 AM*, then Balava</div>
             </div>
           </div>
 
@@ -949,7 +949,7 @@
               <div id="panGulika" class="font-bold text-green-900 mt-1">--:-- – --:--</div>
             </div>
           </div>
-          <p class="text-[10px] text-gray-500 mt-2 text-right">* Next day, Dec 27, 2026 (Bengaluru IST).</p>
+          <p id="panFootnote" class="text-[10px] text-gray-500 mt-2 text-right">* Next day, Dec 27, 2026 (Bengaluru IST).</p>
         </div>
 
         <div class="mt-5 pt-4 border-t border-gold/30 flex flex-wrap items-center justify-center md:justify-between gap-2 text-xs text-gray-600">
@@ -1389,6 +1389,38 @@
       };
     }
 
+    const PAN_VARA_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const PAN_VARA_KN = ['ಭಾನುವಾರ', 'ಸೋಮವಾರ', 'ಮಂಗಳವಾರ', 'ಬುಧವಾರ', 'ಗುರುವಾರ', 'ಶುಕ್ರವಾರ', 'ಶನಿವಾರ'];
+    const PAN_TITHI = [
+      'Prathama', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami',
+      'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Pournami',
+      'Prathama', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami',
+      'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Amavasya'
+    ];
+    const PAN_NAK_EN = [
+      'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+      'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+      'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+    ];
+    const PAN_NAK_KN = [
+      'ಅಶ್ವಿನಿ', 'ಭರಣಿ', 'ಕೃತ್ತಿಕಾ', 'ರೋಹಿಣಿ', 'ಮೃಗಶಿರ', 'ಆರ್ದ್ರ', 'ಪುನರ್ವಸು', 'ಪುಷ್ಯ', 'ಆಶ್ಲೇಷ',
+      'ಮಘಾ', 'ಪೂರ್ವ ಫಲ್ಗುಣಿ', 'ಉತ್ತರ ಫಲ್ಗುಣಿ', 'ಹಸ್ತ', 'ಚಿತ್ರ', 'ಸ್ವಾತಿ', 'ವಿಶಾಖ', 'ಅನುರಾಧ', 'ಜ್ಯೇಷ್ಠ',
+      'ಮೂಲ', 'ಪೂರ್ವಾಷಾಢ', 'ಉತ್ತರಾಷಾಢ', 'ಶ್ರವಣ', 'ಧನಿಷ್ಠ', 'ಶತಭಿಷ', 'ಪೂರ್ವ ಭಾದ್ರಪದ', 'ಉತ್ತರ ಭಾದ್ರಪದ', 'ರೇವತಿ'
+    ];
+    const PAN_YOGA = [
+      'Vishkambha', 'Priti', 'Ayushman', 'Saubhagya', 'Shobhana', 'Atiganda', 'Sukarma', 'Dhriti', 'Shula',
+      'Ganda', 'Vriddhi', 'Dhruva', 'Vyaghata', 'Harshana', 'Vajra', 'Siddhi', 'Vyatipata', 'Variyan',
+      'Parigha', 'Shiva', 'Siddha', 'Sadhya', 'Shubha', 'Shukla', 'Brahma', 'Indra', 'Vaidhriti'
+    ];
+    const PAN_KARANA = ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti', 'Shakuni', 'Chatushpada', 'Naga', 'Kimstughna'];
+    const PAN_MASA = [
+      'Pausha / Magha (ಪುಷ್ಯ / ಮಾಘ)', 'Magha / Phalguna (ಮಾಘ / ಫಾಲ್ಗುಣ)', 'Phalguna / Chaitra (ಫಾಲ್ಗುಣ / ಚೈತ್ರ)',
+      'Chaitra / Vaishakha (ಚೈತ್ರ / ವೈಶಾಖ)', 'Vaishakha / Jyeshtha (ವೈಶಾಖ / ಜ್ಯೇಷ್ಠ)', 'Jyeshtha / Ashadha (ಜ್ಯೇಷ್ಠ / ಆಷಾಢ)',
+      'Ashadha / Shravana (ಆಷಾಢ / ಶ್ರಾವಣ)', 'Shravana / Bhadrapada (ಶ್ರಾವಣ / ಭಾದ್ರಪದ)', 'Bhadrapada / Ashwayuja (ಭಾದ್ರಪದ / ಆಶ್ವಯುಜ)',
+      'Ashwayuja / Kartika (ಆಶ್ವಯುಜ / ಕಾರ್ತಿಕ)', 'Kartika / Margashira (ಕಾರ್ತಿಕ / ಮಾರ್ಗಶಿರ)', 'Margashira / Pausha (ಮಾರ್ಗಶಿರ / ಪುಷ್ಯ)'
+    ];
+    function normDeg(x) { return ((x % 360) + 360) % 360; }
+
     function updateDailyPanchanga(dateObj) {
       const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
       const titleEl = document.getElementById('panSelectedDateTitle');
@@ -1403,7 +1435,6 @@
       const part = (sunset - sunrise) / 8;
       const dow = dateObj.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
 
-      // Standard weekday segment indices (1-based: 1..8)
       const rahuSeg = [8, 2, 7, 5, 6, 4, 3][dow];
       const yamaSeg = [5, 4, 3, 2, 1, 7, 6][dow];
       const gulikaSeg = [7, 6, 5, 4, 3, 2, 1][dow];
@@ -1414,24 +1445,87 @@
         return `${formatMinutesToTime(s)} – ${formatMinutesToTime(e)}`;
       };
 
-      const srEl = document.getElementById('panSunrise');
-      const ssEl = document.getElementById('panSunset');
-      const rahuEl = document.getElementById('panRahu');
-      const yamaEl = document.getElementById('panYama');
-      const gulikaEl = document.getElementById('panGulika');
-
-      if (srEl) srEl.innerText = formatMinutesToTime(sunrise);
-      if (ssEl) ssEl.innerText = formatMinutesToTime(sunset);
-      if (rahuEl) rahuEl.innerText = fmtRange(rahuSeg);
-      if (yamaEl) yamaEl.innerText = fmtRange(yamaSeg);
-      if (gulikaEl) gulikaEl.innerText = fmtRange(gulikaSeg);
+      document.getElementById('panSunrise').innerText = formatMinutesToTime(sunrise);
+      document.getElementById('panSunset').innerText = formatMinutesToTime(sunset);
+      document.getElementById('panRahu').innerText = fmtRange(rahuSeg);
+      document.getElementById('panYama').innerText = fmtRange(yamaSeg);
+      document.getElementById('panGulika').innerText = fmtRange(gulikaSeg);
 
       const dd = String(dateObj.getDate()).padStart(2, '0');
       const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
       const yyyy = dateObj.getFullYear();
+      const isoKey = `${yyyy}-${mm}-${dd}`;
 
       if (linkEl) {
         linkEl.href = `https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1277333&date=${dd}/${mm}/${yyyy}`;
+      }
+
+      // Update Vara (always exact)
+      document.getElementById('panVara').innerText = PAN_VARA_EN[dow];
+      document.getElementById('panVaraKn').innerText = PAN_VARA_KN[dow];
+
+      const badge = document.getElementById('panSourceBadge');
+      const masaEl = document.getElementById('panMasaText');
+      const vrataEl = document.getElementById('panVrataBadge');
+      const tithiEl = document.getElementById('panTithi');
+      const tithiSub = document.getElementById('panTithiSub');
+      const nakEl = document.getElementById('panNakshatra');
+      const nakSub = document.getElementById('panNakshatraSub');
+      const yogaEl = document.getElementById('panYoga');
+      const yogaSub = document.getElementById('panYogaSub');
+      const karanaEl = document.getElementById('panKarana');
+      const karanaSub = document.getElementById('panKaranaSub');
+      const footEl = document.getElementById('panFootnote');
+
+      if (isoKey === '2026-12-26') {
+        badge.className = 'inline-block bg-green-100 text-green-800 border border-green-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+        badge.innerText = '✓ Verified Drik Panchang • Bengaluru (IST)';
+        masaEl.innerText = 'Amanta Masa: Margashirsha (ಮಾರ್ಗಶಿರ) • Krishna Paksha';
+        vrataEl.innerText = 'Vrata: Akhuratha Sankashti Chaturthi';
+        vrataEl.classList.remove('hidden');
+        tithiEl.innerHTML = 'Tritiya <span class="font-normal text-xs text-gray-600">upto 08:04 PM</span>';
+        tithiSub.innerText = 'then Chaturthi';
+        nakEl.innerHTML = 'Pushya <span class="font-normal text-xs text-gray-600">upto 08:12 PM</span>';
+        nakSub.innerText = 'then Ashlesha';
+        yogaEl.innerHTML = 'Vaidhriti <span class="font-normal text-xs text-gray-600">upto 12:22 AM*</span>';
+        yogaSub.innerText = 'then Vishkambha';
+        karanaEl.innerHTML = 'Vanija <span class="font-normal text-gray-600">upto 09:42 AM</span>';
+        karanaSub.innerHTML = 'Vishti upto 08:04 PM &bull; Bava upto 06:34 AM*, then Balava';
+        footEl.innerText = '* Next day, Dec 27, 2026 (Bengaluru IST).';
+      } else {
+        // Dynamically compute Tithi, Nakshatra, Yoga, Karana for the selected date (6:30 AM IST)
+        const jd = (Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 1, 0, 0) / 86400000) + 2440587.5;
+        const d = jd - 2451545.0;
+        const sunMean = normDeg(280.460 + 0.9856474 * d);
+        const sunAnom = normDeg(357.528 + 0.9856003 * d) * Math.PI / 180;
+        const sunLon = normDeg(sunMean + 1.915 * Math.sin(sunAnom) + 0.020 * Math.sin(2 * sunAnom));
+        const moonMean = normDeg(218.316 + 13.176396 * d);
+        const moonAnom = normDeg(134.963 + 13.064993 * d) * Math.PI / 180;
+        const moonLon = normDeg(moonMean + 6.289 * Math.sin(moonAnom));
+        const ayanamsa = 24.13 + (d / 365.25) * 0.01397;
+        const sidSun = normDeg(sunLon - ayanamsa);
+        const sidMoon = normDeg(moonLon - ayanamsa);
+        const elong = normDeg(moonLon - sunLon);
+
+        const tIdx = Math.floor(elong / 12) % 30;
+        const paksha = tIdx < 15 ? 'Shukla Paksha' : 'Krishna Paksha';
+        const nIdx = Math.floor(sidMoon / (360 / 27)) % 27;
+        const yIdx = Math.floor(normDeg(sidSun + sidMoon) / (360 / 27)) % 27;
+        const kIdx = Math.floor(elong / 6) % 11;
+
+        badge.className = 'inline-block bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+        badge.innerText = '≈ Estimated • Click "Open Exact Panchang ↗" for exact end times';
+        masaEl.innerText = `Amanta Masa: ${PAN_MASA[dateObj.getMonth()]} • ${paksha}`;
+        vrataEl.classList.add('hidden');
+        tithiEl.innerText = PAN_TITHI[tIdx];
+        tithiSub.innerText = paksha;
+        nakEl.innerText = PAN_NAK_EN[nIdx];
+        nakSub.innerText = PAN_NAK_KN[nIdx];
+        yogaEl.innerText = PAN_YOGA[yIdx];
+        yogaSub.innerText = 'Tap link above for exact end time';
+        karanaEl.innerText = PAN_KARANA[kIdx];
+        karanaSub.innerText = 'Tap link above for exact end time';
+        footEl.innerText = 'Sunrise, Sunset, Rahu Kalam, Yamaganda & Gulika Kalam are calculated for Bengaluru (IST).';
       }
     }
 
