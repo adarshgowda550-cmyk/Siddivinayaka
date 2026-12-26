@@ -56,6 +56,56 @@
         }
       }
     }
+
+    // Live Festival Countdown (IST)
+    const festivals = [
+      {
+        name: 'Basava Jayanthi 2027',
+        kannada: 'ಬಸವ ಜಯಂತಿ — ಭಾನುವಾರ, 9 ಮೇ 2027',
+        target: new Date('2027-05-09T09:00:00+05:30').getTime()
+      },
+      {
+        name: 'Ganesha Chaturthi 2027',
+        kannada: 'ಗಣೇಶ ಚತುರ್ಥಿ — ಶನಿವಾರ, 4 ಸೆಪ್ಟೆಂಬರ್ 2027 (Muhurat: 11:05 AM – 12:25 PM)',
+        target: new Date('2027-09-04T11:05:00+05:30').getTime()
+      },
+      {
+        name: 'Kannada Rajyotsava 2027',
+        kannada: 'ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ — ಸೋಮವಾರ, 1 ನವೆಂಬರ್ 2027',
+        target: new Date('2027-11-01T09:00:00+05:30').getTime()
+      }
+    ];
+
+    function updateCountdown() {
+      const now = Date.now();
+      const next = festivals.find(f => f.target > now);
+      const titleEl = document.getElementById('countdownTitle');
+      const subEl = document.getElementById('countdownSubtitle');
+      const statusEl = document.getElementById('countdownStatus');
+
+      if (!next) {
+        if (titleEl) titleEl.innerText = 'Stay Tuned for 2028 Festivals';
+        if (statusEl) statusEl.innerText = 'New schedule will be announced soon.';
+        return;
+      }
+
+      if (titleEl) titleEl.innerText = next.name;
+      if (subEl) subEl.innerText = next.kannada;
+
+      const diff = next.target - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').innerText = String(days).padStart(2, '0');
+      document.getElementById('cdHours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').innerText = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').innerText = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
   <style>
     body {
@@ -628,6 +678,42 @@
         <div class="w-24 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
       </div>
 
+
+      <!-- Live Festival Countdown -->
+      <div class="mb-10 bg-white rounded-2xl shadow-lg gold-border p-6 md:p-8 text-center max-w-4xl mx-auto">
+        <span class="inline-block bg-saffron/15 text-saffron-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+          Next Major Festival / ಮುಂದಿನ ಪ್ರಮುಖ ಉತ್ಸವ
+        </span>
+        <h3 id="countdownTitle" class="text-2xl sm:text-3xl font-serif font-bold text-maroon mt-1">
+          Ganesha Chaturthi 2027
+        </h3>
+        <p id="countdownSubtitle" class="font-kannada text-saffron-dark font-semibold text-lg mt-1">
+          ಗಣೇಶ ಚತುರ್ಥಿ — ಶನಿವಾರ, 4 ಸೆಪ್ಟೆಂಬರ್ 2027 (Bengaluru Muhurat: 11:05 AM – 12:25 PM)
+        </p>
+
+        <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-lg mx-auto mt-6">
+          <div class="bg-ivory rounded-xl border border-gold p-3 sm:p-4 shadow-sm">
+            <div id="cdDays" class="text-2xl sm:text-4xl font-bold text-maroon">00</div>
+            <div class="text-[10px] sm:text-xs text-gray-600 uppercase tracking-wider mt-1">Days / ದಿನ</div>
+          </div>
+          <div class="bg-ivory rounded-xl border border-gold p-3 sm:p-4 shadow-sm">
+            <div id="cdHours" class="text-2xl sm:text-4xl font-bold text-maroon">00</div>
+            <div class="text-[10px] sm:text-xs text-gray-600 uppercase tracking-wider mt-1">Hours / ಗಂಟೆ</div>
+          </div>
+          <div class="bg-ivory rounded-xl border border-gold p-3 sm:p-4 shadow-sm">
+            <div id="cdMins" class="text-2xl sm:text-4xl font-bold text-maroon">00</div>
+            <div class="text-[10px] sm:text-xs text-gray-600 uppercase tracking-wider mt-1">Mins / ನಿಮಿಷ</div>
+          </div>
+          <div class="bg-ivory rounded-xl border border-gold p-3 sm:p-4 shadow-sm">
+            <div id="cdSecs" class="text-2xl sm:text-4xl font-bold text-saffron-dark">00</div>
+            <div class="text-[10px] sm:text-xs text-gray-600 uppercase tracking-wider mt-1">Secs / ಸೆಕೆಂಡ್</div>
+          </div>
+        </div>
+        <p id="countdownStatus" class="text-xs text-gray-500 mt-4">
+          Countdown automatically updates for upcoming festivals (IST).
+        </p>
+      </div>
+
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Event 1: Basava Jayanthi -->
         <div class="bg-white rounded-2xl shadow-md gold-border p-6 border-t-4 border-t-saffron flex flex-col justify-between">
@@ -672,6 +758,51 @@
             <p class="font-semibold text-maroon">📅 Monday, 1 November 2027</p>
             <p class="font-kannada text-gray-600 mt-1">ಸೋಮವಾರ, 1 ನವೆಂಬರ್ 2027</p>
           </div>
+        </div>
+      </div>
+
+      <!-- Festival Schedule -->
+      <div class="mt-10 bg-white rounded-2xl shadow-md gold-border overflow-hidden">
+        <div class="bg-maroon text-ivory px-6 py-4 text-center">
+          <h3 class="text-xl font-serif font-bold text-gold-light">Festival Schedule 2027 / ಉತ್ಸವದ ವೇಳಾಪಟ್ಟಿ 2027</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-ivory border-b border-gold/60 text-maroon">
+                <th class="py-3 px-4 font-semibold">Date &amp; Day</th>
+                <th class="py-3 px-4 font-semibold">Festival / Event</th>
+                <th class="py-3 px-4 font-semibold font-kannada">ಉತ್ಸವ</th>
+                <th class="py-3 px-4 font-semibold">Key Timing / Notes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gold/20 text-gray-800">
+              <tr class="hover:bg-ivory/70">
+                <td class="py-3 px-4 font-medium whitespace-nowrap">Sun, 9 May 2027</td>
+                <td class="py-3 px-4 font-semibold text-maroon">Basava Jayanthi</td>
+                <td class="py-3 px-4 font-kannada">ಬಸವ ಜಯಂತಿ</td>
+                <td class="py-3 px-4 text-gray-700">Vaishakha Shukla Tritiya — Morning Pooja &amp; Prasad</td>
+              </tr>
+              <tr class="hover:bg-ivory/70">
+                <td class="py-3 px-4 font-medium whitespace-nowrap">Fri, 3 Sep 2027</td>
+                <td class="py-3 px-4 font-semibold text-maroon">Swarna Gowri Vratha</td>
+                <td class="py-3 px-4 font-kannada">ಸ್ವರ್ಣ ಗೌರಿ ವ್ರತ</td>
+                <td class="py-3 px-4 text-gray-700">Festival Eve Preparations</td>
+              </tr>
+              <tr class="hover:bg-ivory/70 bg-saffron/5">
+                <td class="py-3 px-4 font-medium whitespace-nowrap">Sat, 4 Sep 2027</td>
+                <td class="py-3 px-4 font-semibold text-maroon">Ganesha Chaturthi (Flagship)</td>
+                <td class="py-3 px-4 font-kannada">ಗಣೇಶ ಚತುರ್ಥಿ</td>
+                <td class="py-3 px-4 text-gray-700">Madhyahna Puja Muhurat: 11:05 AM – 12:25 PM</td>
+              </tr>
+              <tr class="hover:bg-ivory/70">
+                <td class="py-3 px-4 font-medium whitespace-nowrap">Mon, 1 Nov 2027</td>
+                <td class="py-3 px-4 font-semibold text-maroon">Kannada Rajyotsava</td>
+                <td class="py-3 px-4 font-kannada">ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ</td>
+                <td class="py-3 px-4 text-gray-700">Flag Hoisting &amp; Cultural Programs</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
